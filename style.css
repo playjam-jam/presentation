@@ -153,7 +153,8 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
   48%{transform:translateY(-120%) rotate(-5deg);animation-timing-function:ease-in}
   79%{transform:translateY(-97%) rotate(4deg)}
 }
-.closing-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.closing-actions{display:grid;gap:8px;justify-items:stretch}
+.closing-actions p{margin-top:3px}
 .closing-actions .button:not(.primary):hover{border-color:var(--ink)}
 
 @media(max-width:760px){
@@ -221,17 +222,24 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
 #H .reflection-grid strong{color:var(--ink)}
 .reflection-tools{border-top:1px solid var(--line);padding-top:.7em;display:grid;gap:.45em}
 .reflection-tools h3{color:var(--muted);font-size:clamp(13px,1.3vw,17px)}
-.reflection-tools .credits{display:grid;grid-template-columns:1fr 1.4fr;gap:.35em 1em;font-size:clamp(12px,1.1vw,15px)}
-.reflection-tools dt,.reflection-tools dd{display:inline}
-.reflection-tools dd{margin-inline-start:.45em}
+.reflection-tools .credits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55em clamp(16px,2.5vw,34px);font-size:clamp(12px,1.15vw,15px)}
+.reflection-tools .credits>div{display:grid;gap:.22em;align-content:start}
+.reflection-tools dt{color:var(--ink);font-weight:650}
+.reflection-tools dt span,.reflection-tools dd{color:var(--muted);font-weight:400}
 @media(max-width:620px){
   #H .reflection-grid{grid-template-columns:1fr;gap:11px}
-  #H .reflection-grid article{gap:.25em}
+  #H .reflection-grid article{gap:.25em;padding-top:6px}
+  #H .scene-body{gap:9px}
   .reflection-tools .credits{grid-template-columns:1fr}
+  .reflection-tools .credits>div{display:block}
+  .reflection-tools dt,.reflection-tools dd{display:inline}
+  .reflection-tools dd{margin-inline-start:.4em}
 }
 @media(max-width:360px){
-  #H{padding-inline:12px}
-  #H .scene-body{gap:7px}
+  #H{padding-block:6px;padding-inline:10px}
+  #H .scene-body{gap:5px}
+  #H .scene-heading{gap:3px}
+  #H .scene-heading p{font-size:14px;line-height:1.35}
   #H .reflection-grid{gap:6px}
   #H .reflection-grid article{gap:2px;padding-top:4px}
   #H .reflection-grid h3{font-size:15px}
@@ -242,11 +250,12 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
 
 
 .hypothesis-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,34px)}
-.hypothesis-grid article{gap:.55em}
+.hypothesis-grid article{grid-row:span 3;grid-template-rows:subgrid}
+.hypothesis-grid{row-gap:.55em}
 .hypothesis-grid article>p.fine{border-top:1px solid var(--line);padding-top:.55em;margin-top:.2em}
 @media(max-width:620px){
   .hypothesis-grid{grid-template-columns:1fr;gap:9px}
-  .hypothesis-grid article{gap:.3em}
+  .hypothesis-grid article{grid-row:auto;grid-template-rows:none;gap:.3em}
   .hypothesis-grid article>p.fine{border-top:0;padding-top:0;margin-top:0}
 }
 

@@ -7,7 +7,7 @@
 <meta name="description" content="PLAY JAM의 출발점, 사용자 반응과 디자인 결정, V3 결과">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="style.css?v=rabbit-run-1">
+<link rel="stylesheet" href="style.css?v=final-reflection-1">
 </head>
 <body>
 <header class="topbar">
@@ -213,32 +213,32 @@
     <div class="scene-body">
       <header class="scene-heading">
         <h2 id="learn-title">최종 소감</h2>
-        <p>일렉기타 합주에서 시작해, 사용자 반응을 보며 처음 온 사람도 네 박에 소리를 얹어 자기만의 합주를 만들 수 있는 웹으로 발전시켰다.</p>
+        <p>일렉기타 합주에서 시작해, 처음 온 사람도 네 박에 소리를 더해 나만의 합주를 만드는 웹으로 발전시켰다.</p>
       </header>
       <div class="methods-grid reflection-grid">
         <article>
           <h3>어려웠던 점</h3>
-          <p>악기마다 개성을 살리면서, 소리가 겹쳐도 킥과 스네어가 묻히지 않게 균형을 잡는 일이 어려웠다.</p>
-          <p>조합을 고를 때마다 연주가 끊겨, 같은 리듬 위에서 악기만 바꿔 들을 수 있게 했다.</p>
+          <p>조작을 간편하게 만드는 일과 소리 조합에 시간이 많이 들었다. 직접 만든 소리가 아니어서, 기존 소리를 하나씩 들어보며 어울리는 조합을 찾았다.</p>
+          <p>수정할수록 어느 쪽이 나은지 판단하기 어려워, 주변 사람들에게 여러 번 버전을 비교해 달라고 부탁했다.</p>
         </article>
         <article>
           <h3>달라진 점</h3>
-          <p>처음엔 기호를 자유롭게 놓는 데 집중했다. 설문을 다시 보니 13건 중 6건에서 첫 입력을 마치지 못했거나 시도하지 않았다.</p>
-          <p><strong class="underline">“공들인 그래픽과 소리도 첫 박을 못 찍으면 경험할 기회가 없겠구나.”</strong> 처음 온 사람도 누를 자리가 바로 보이도록 네 박을 고정했다.</p>
+          <p>만들기 전에는 내가 느낀 합주의 재미를 어떻게 옮길지 먼저 생각했다. 설문을 다시 읽으며 첫 박을 찍지 못하면 공들인 그래픽과 소리도 경험하기 어렵다는 걸 깨달았다.</p>
+          <p>이제는 내가 익숙한 화면도 <strong class="underline">처음 온 사람이 도움 없이 첫 소리를 내고, 부담 없이 다음 소리를 더할 수 있는지</strong>부터 살핀다.</p>
         </article>
         <article>
           <h3>아쉬웠던 점</h3>
-          <p>V3를 다시 보여준 사람들로부터 <strong class="underline">조작이 간단해졌다는 의견</strong>을 들었다.</p>
-          <p>처음 쓰는 모바일 사용자에게 같은 과제로 비교하지 못했다. 다음에는 도움 없이 첫 박을 찍고 재생하기까지, 어디서 망설이는지 보고 싶다.</p>
+          <p>V3를 다시 보여줬을 때 <strong class="underline">조작이 간단해졌다는 의견</strong>을 들었다.</p>
+          <p>처음 쓰는 모바일 사용자와 전후를 비교하지 못했다. 다음에는 첫 입력부터 재생까지 어디서 망설이는지 보고 싶다.</p>
         </article>
       </div>
       <aside class="reflection-tools" aria-labelledby="reflection-tools-title">
         <h3 id="reflection-tools-title">AI 활용과 직접 결정</h3>
         <dl class="credits">
-          <div><dt>Claude Code · Anthropic</dt><dd>초기 웹 시안 통합과 코드 점검</dd></div>
-          <div><dt>Codex · OpenAI</dt><dd>조작 시안 비교, 웹 구현, 설문·방문 기록 대조 보조</dd></div>
+          <div><dt>Claude Code <span>· Anthropic</span></dt><dd>초기 연주 웹 시안 통합과 기존 코드 점검·수정</dd></div>
+          <div><dt>Codex <span>· OpenAI</span></dt><dd>악기 교체 시안 비교와 반응형 화면 구현. 설문 응답과 방문 기록에서 확인할 행동 정리</dd></div>
+          <div><dt>내가 내린 결정</dt><dd>기호의 형태와 색을 직접 다듬고, 설문을 다시 읽어 첫 입력을 우선. 연주 중 화살표로 악기를 바꾸는 방식 선택</dd></div>
         </dl>
-        <p class="fine">기호의 형태와 색을 직접 다듬고, 첫 입력과 악기 교체 방식은 내가 결정했다.</p>
       </aside>
     </div>
   </section>
@@ -248,10 +248,10 @@
       <div id="closing-staff" class="staff" aria-hidden="true"><span class="rabbit-track"><span class="staff-rabbit"></span></span></div>
       <h2 class="wordmark closing-brand" id="closing-title"><img src="assets/playjam-mark-clear.png" alt=""> <span>PLAY JAM</span></h2>
       <div class="closing-actions">
+        <a class="button primary" href="https://playjam-jam.github.io/" target="_blank" rel="noopener">연주하러 가기 ↗</a>
         <a class="button" href="#A">처음으로</a>
-        <a class="button primary" href="https://playjam-jam.github.io/" target="_blank" rel="noopener">PLAY JAM 체험 ↗</a>
+        <p class="fine">제작자 양서영</p>
       </div>
-      <p class="fine">제작자 양서영</p>
     </div>
   </section>
 </main>
