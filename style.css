@@ -83,7 +83,7 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
 .bar-row b{font-size:clamp(18px,2.75vw,36px);font-variant-numeric:tabular-nums;line-height:1.05}
 .bar{grid-column:1/-1;position:relative;height:clamp(9px,2vh,18px);background:#29272b;border-radius:2px;overflow:hidden}
 .bar::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--fill);background:var(--tone);transform-origin:left}
-.scene:not([hidden]) .bar::before{animation:fill-bar .66s cubic-bezier(.19,.72,.3,1) both}
+.bar[data-active]::before{animation:fill-bar .66s cubic-bezier(.19,.72,.3,1) both}
 @keyframes fill-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .speech{position:relative;justify-self:stretch;margin:0 0 10px;padding:clamp(12px,2.6vw,27px);background:var(--panel);border:1px solid var(--line);border-radius:7px;display:grid;gap:5px}
 .speech::after{content:"";position:absolute;left:19px;bottom:-6px;width:10px;height:10px;background:var(--panel);border-bottom:1px solid var(--line);border-right:1px solid var(--line);rotate:45deg}
@@ -100,15 +100,16 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
 .roles ul{padding-left:1.07em;display:grid;gap:.28em}
 .ring{position:relative;display:inline-block;padding:0 .13em;white-space:nowrap}
 .ring::after{content:"";position:absolute;inset:-.12em -.09em;border:2px solid var(--accent);border-radius:47% 53% 48% 52%;rotate:-6deg;opacity:0}
-.scene:not([hidden]) .ring.reveal::after{animation:circle-in .43s .23s ease-out both}
+.ring[data-active]::after{opacity:1;animation:circle-in .43s .23s ease-out both}
 @keyframes circle-in{from{opacity:0;scale:1.22}to{opacity:1;scale:1}}
-.underline{background:linear-gradient(var(--accent),var(--accent)) left bottom/100% 2px no-repeat;padding-bottom:.1em}
-.scene:not([hidden]) .underline.reveal{animation:under-in .6s .2s both}
+.underline{background:linear-gradient(var(--accent),var(--accent)) left bottom/0 2px no-repeat;padding-bottom:.1em}
+.underline[data-active]{background-size:100% 2px;animation:under-in .6s .2s both}
 @keyframes under-in{from{background-size:0 2px}to{background-size:100% 2px}}
 .scene:not([hidden]) .scene-heading,.scene:not([hidden]) .opening-line{animation:scene-in .25s ease-out both}
 @keyframes scene-in{from{opacity:.48;translate:0 6px}to{opacity:1;translate:0 0}}
 .deck-controls{height:var(--foot);display:flex;align-items:center;justify-content:center;gap:12px;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .deck-controls button,.menu-toggle{font-size:14px;font-weight:650;min-height:39px;padding:0 12px;white-space:nowrap}
+#next-step{min-width:84px}
 .deck-controls button:hover,.menu-toggle:hover{border-color:var(--muted)}
 .deck-controls button[aria-disabled=true]{color:#817b81;cursor:default}
 #hud-step{text-align:center;min-width:62px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
@@ -116,9 +117,9 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
 .experience-line dfn{color:var(--keys);font-style:normal;font-weight:700}
 .glyph-col .glyph-disc{transform:scale(.78)}
 .text-scene .hypothesis-flow{display:flex;align-items:center;flex-wrap:wrap;gap:.16em .5em;font-size:clamp(19px,2.75vw,38px);line-height:1.28;letter-spacing:-.045em}
-.hypothesis-flow strong:nth-of-type(1){color:var(--accent)}
-.hypothesis-flow strong:nth-of-type(2){color:var(--keys)}
-.hypothesis-flow strong:nth-of-type(3){color:var(--bass)}
+.hypothesis-flow strong:nth-of-type(1)[data-active]{color:var(--accent)}
+.hypothesis-flow strong:nth-of-type(2)[data-active]{color:var(--keys)}
+.hypothesis-flow strong:nth-of-type(3)[data-active]{color:var(--bass)}
 .hypothesis-flow span{font-size:.74em;color:var(--muted)}
 .evidence-board{gap:clamp(10px,2.8vw,36px)}
 .evidence-board article{border:1px solid var(--line);padding:clamp(12px,2vw,26px);border-radius:6px}
@@ -144,14 +145,22 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
 .swap-screens{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(10px,2vw,25px);align-items:end}
 .swap-screens img{width:100%;height:clamp(110px,34vh,340px);object-fit:contain;object-position:center bottom}
 .hand-underline{padding-bottom:.28em;background:url("assets/pencil-line.svg") left bottom/0 .29em no-repeat}
-.scene:not([hidden]) .hand-underline{background-size:100% .29em;animation:draw-line .6s .2s both}
+.hand-underline[data-active]{background-size:100% .29em;animation:draw-line .6s .2s both}
 @keyframes draw-line{from{background-size:0 .29em}to{background-size:100% .29em}}
 .credits{display:grid;gap:.5em}
-.credits dt{font-weight:650;color:var(--keys)}
+.credits dt{font-weight:650;color:var(--ink);transition:color .24s}.credits[data-active] dt{color:var(--keys)}
 .credits dd{color:var(--muted)}
 .followup-inline{border-top:1px solid var(--line);padding-top:.65em;display:grid;gap:.25em}
 .followup-inline h3{font-size:clamp(15px,1.85vw,24px)}
 #closing-staff .staff-rabbit{position:absolute;z-index:1;top:63%;left:49%;width:clamp(48px,10vw,126px);aspect-ratio:112/96;transform:translate(-50%,-72%);background:url("assets/playjam-rabbit.png") center/contain no-repeat;image-rendering:pixelated}
+[data-build].bar:not([data-active])::before{background:var(--muted);opacity:.35}
+.hypothesis-flow strong{transition:color .25s}
+.decisions article{transition:border-color .25s}
+.decisions[data-active] article:nth-child(1){border-color:var(--accent)}
+.decisions[data-active] article:nth-child(2){border-color:var(--bass)}
+.feedback-emphasis{display:inline-block;margin-inline:.32em;transform-origin:center;transition:scale .34s cubic-bezier(.2,.72,.3,1),color .25s}
+.feedback-emphasis[data-active]{scale:1.08;color:var(--accent)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:760px){
   :root{--head:51px;--foot:53px}
   .menu-toggle{display:block}
@@ -179,4 +188,4 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
   .scene-heading{gap:2px}
   h2{font-size:clamp(20px,3.45vw,43px)}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ring::after{opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

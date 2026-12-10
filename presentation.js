@@ -11,8 +11,14 @@ const previous = $("#previous-step");
 const next = $("#next-step");
 const count = $("#hud-step");
 const demo = $("#demo-video");
+const buildStatus = $("#build-step");
+const builds = scenes.map(scene => {
+  const elements = [...scene.querySelectorAll("[data-build]")];
+  return {elements, max: Math.max(0, ...elements.map(element => Number(element.dataset.build)))};
+});
 const pick = id => (window.JAM_ICONS || []).find(item => item.id === id);
 let current = 0;
+let buildStep = 0;
 
 function iconImage(icon) {
   const image = new Image();
@@ -87,17 +93,39 @@ menu.addEventListener("click", () => {
   const opened = topbar.toggleAttribute("data-open");
   menu.setAttribute("aria-expanded", String(opened));
 });
-function show(index, userAction = false) {
+function applyBuild(useAnnouncement = false) {
+  const build = builds[current];
+  build.elements.forEach(element => {
+    element.toggleAttribute("data-active", Number(element.dataset.build) <= buildStep);
+  });
+  const hasNextBuild = buildStep < build.max;
+  next.textContent = hasNextBuild ? "강조 →" : "다음 →";
+  next.setAttribute("aria-label", hasNextBuild ? "다음 강조" : "다음 장면");
+  next.setAttribute("aria-disabled", String(current === scenes.length - 1 && !hasNextBuild));
+  previous.setAttribute("aria-label", buildStep > 0 ? "이전 강조" : "이전 장면");
+  previous.setAttribute("aria-disabled", String(current === 0 && buildStep === 0));
+  buildStatus.textContent = useAnnouncement && build.max ? "강조 " + buildStep + " / " + build.max : "";
+}
+function advance(direction) {
+  const step = buildStep + direction;
+  if (step >= 0 && step <= builds[current].max) {
+    buildStep = step;
+    applyBuild(true);
+    return;
+  }
+  show(current + direction, true, direction < 0);
+}
+function show(index, userAction = false, completeBuild = false) {
   if (index < 0 || index >= scenes.length) return;
   const old = scenes[current];
   const target = scenes[index];
   if (old !== target) old.querySelectorAll("video").forEach(video => video.pause());
   current = index;
+  buildStep = completeBuild ? builds[index].max : 0;
   scenes.forEach((scene, i) => { scene.hidden = i !== index; });
   chapterState(target.id);
   count.textContent = (index + 1) + " / " + scenes.length;
-  previous.setAttribute("aria-disabled", String(index === 0));
-  next.setAttribute("aria-disabled", String(index === scenes.length - 1));
+  applyBuild();
   closeMenu();
   fitScene();
   requestAnimationFrame(fitScene);
@@ -125,8 +153,8 @@ document.addEventListener("click", e => {
   show(index, true);
   link.blur();
 });
-previous.addEventListener("click", () => show(current - 1, true));
-next.addEventListener("click", () => show(current + 1, true));
+previous.addEventListener("click", () => advance(-1));
+next.addEventListener("click", () => advance(1));
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") { closeMenu(); return; }
   if (e.defaultPrevented || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -135,7 +163,7 @@ document.addEventListener("keydown", e => {
   if (!forward && !back) return;
   if (e.target.closest("button,a,video,input,textarea,select,[contenteditable]")) return;
   e.preventDefault();
-  show(current + (back || e.shiftKey ? -1 : 1), true);
+  advance(back || e.shiftKey ? -1 : 1);
 });
 addEventListener("hashchange", () => {
   const index = indexFromHash(location.hash);
