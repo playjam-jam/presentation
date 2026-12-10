@@ -11,6 +11,8 @@ const previous = $("#previous-step");
 const next = $("#next-step");
 const count = $("#hud-step");
 const demo = $("#demo-video");
+const sceneCue = new Audio("assets/playjam-scene-rim.wav");
+sceneCue.preload = "auto";
 const buildStatus = $("#build-step");
 const builds = scenes.map(scene => {
   const elements = [...scene.querySelectorAll("[data-build]")];
@@ -119,7 +121,13 @@ function show(index, userAction = false, completeBuild = false) {
   if (index < 0 || index >= scenes.length) return;
   const old = scenes[current];
   const target = scenes[index];
-  if (old !== target) old.querySelectorAll("video").forEach(video => video.pause());
+  if (old !== target) {
+    old.querySelectorAll("video").forEach(video => video.pause());
+    if (userAction) {
+      sceneCue.currentTime = 0;
+      sceneCue.play().catch(() => {});
+    }
+  }
   current = index;
   buildStep = completeBuild ? builds[index].max : 0;
   scenes.forEach((scene, i) => { scene.hidden = i !== index; });
