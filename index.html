@@ -7,7 +7,7 @@
 <meta name="description" content="PLAY JAM의 출발점, 사용자 반응과 디자인 결정, V3 결과">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="style.css?v=timeline-1">
+<link rel="stylesheet" href="style.css?v=reflection-3col">
 </head>
 <body>
 <header class="topbar">
@@ -221,28 +221,31 @@
         <p class="eyebrow">제작 소감</p>
         <h2 id="learn-title">조작 부담을 줄여 연주에 집중할 수 있게</h2>
       </header>
-      <div class="methods-grid roles">
+      <div class="methods-grid reflection-grid">
         <article>
           <h3>어려웠던 점</h3>
-          <p>악기마다 개성을 살리면서 하나의 리듬으로 어울리게 하는 일. 합주를 이어가며 음색을 비교할 수 있는 조작도 함께 고민.</p>
+          <p>악기마다 개성을 살리면서, 소리가 겹쳐도 킥과 스네어가 묻히지 않게 균형을 잡는 일이 어려웠다.</p>
+          <p>조합을 고를 때마다 연주가 끊겨, 같은 리듬 위에서 악기만 바꿔 들을 수 있게 했다.</p>
         </article>
         <article>
           <h3>달라진 점</h3>
-          <p>설문 13건 중 첫 입력 미완료·미시도 6건에 주목. <strong class="underline" data-build="1">첫 박을 쉽게 찍는 구조</strong>를 우선하고, 화살표로 악기를 바로 바꾸고 길게 눌러 칸을 비우도록 수정.</p>
+          <p>처음엔 기호를 자유롭게 놓는 경험에 집중했다. 설문 13건 중 6건에서 첫 입력을 마치지 못했거나 시도하지 않았다.</p>
+          <p><strong class="underline" data-build="1">첫 소리를 쉽게 내고, 연주 중에도 부담 없이 바꿀 수 있는가</strong>를 기준으로 삼았다. 네 박을 고정하고 악기 교체 단계를 줄였다.</p>
         </article>
         <article>
           <h3>아쉬웠던 점</h3>
-          <p>가족·친구·이전 설문 참여자에게 <strong class="underline feedback-emphasis" data-build="1">조작이 간단해졌다는 의견</strong>을 들었지만, 처음 쓰는 모바일 사용자가 도움 없이 첫 박을 찍고 재생하는지는 같은 과제로 비교하지 못한 점.</p>
-        </article>
-        <article>
-          <h3>AI 활용과 직접 결정</h3>
-          <dl class="credits">
-            <div><dt>Claude Code · Anthropic</dt><dd>초기 웹 시안 통합과 코드 점검</dd></div>
-            <div><dt>Codex · OpenAI</dt><dd>조작 시안 비교, 웹 구현, 설문·방문 기록 대조 보조</dd></div>
-          </dl>
-          <p class="fine">기호의 형태와 색, 첫 입력과 악기 교체 방식은 직접 결정.</p>
+          <p>V3를 다시 보여준 사람들로부터 <strong class="underline" data-build="1">조작이 간단해졌다는 의견</strong>을 들었다.</p>
+          <p>처음 쓰는 모바일 사용자에게 같은 과제로 비교하지 못했다. 다음에는 도움 없이 첫 박을 찍고 재생하기까지, 어디서 망설이는지 보고 싶다.</p>
         </article>
       </div>
+      <aside class="reflection-tools" aria-labelledby="reflection-tools-title">
+        <h3 id="reflection-tools-title">AI 활용과 직접 결정</h3>
+        <dl class="credits">
+          <div><dt>Claude Code · Anthropic</dt><dd>초기 웹 시안 통합과 코드 점검</dd></div>
+          <div><dt>Codex · OpenAI</dt><dd>조작 시안 비교, 웹 구현, 설문·방문 기록 대조 보조</dd></div>
+        </dl>
+        <p class="fine">기호의 형태와 색을 직접 다듬고, 첫 입력과 악기 교체 방식은 내가 결정했다.</p>
+      </aside>
     </div>
   </section>
 
