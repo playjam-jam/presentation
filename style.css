@@ -555,3 +555,25 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 @media(max-width:360px){
   #deck{--content-top:12px}
 }
+
+/* Entrance cues run when a slide becomes visible. None change line breaks. */
+#deck .cue-underline{
+  background:linear-gradient(var(--accent),var(--accent)) left 100% / 100% 2px no-repeat;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+  text-decoration:none;
+  padding-bottom:.15em;
+}
+#deck .cue-weight{-webkit-text-stroke:.32px currentColor}
+#deck .cue-compare{background:linear-gradient(90deg,#69d8ff20,transparent) 0 0 / 0 100% no-repeat}
+@media(prefers-reduced-motion:no-preference){
+  #deck .scene:not([hidden]) .cue-underline{animation:cue-underline .56s .18s both}
+  #deck .scene:not([hidden]) .cue-weight{animation:cue-weight .42s .18s both}
+  #deck #E:not([hidden]) .bar::before{animation:cue-bars .55s .15s both}
+  #deck .scene:not([hidden]) .cue-compare{animation:cue-compare .5s .22s both}
+  #deck .scene:not([hidden]) .change-list>li+li .cue-compare{animation-delay:.46s}
+}
+@keyframes cue-underline{from{background-size:0 2px}to{background-size:100% 2px}}
+@keyframes cue-weight{from{-webkit-text-stroke-width:0}to{-webkit-text-stroke-width:.32px}}
+@keyframes cue-bars{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cue-compare{from{opacity:.55;background-size:0 100%}to{opacity:1;background-size:100% 100%}}
