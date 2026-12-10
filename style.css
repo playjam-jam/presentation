@@ -190,3 +190,10 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
   h2{font-size:clamp(20px,3.45vw,43px)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media(max-width:360px){
+  #H .scene-body{gap:9px}
+  #H .roles{gap:7px;font-size:14px;line-height:1.4}
+  #H .roles article{gap:4px;padding-top:5px}
+  #H .credits{gap:3px}
+}
