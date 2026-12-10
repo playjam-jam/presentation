@@ -351,3 +351,22 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   .intro-gallery figcaption{font-size:13px}
   #H .reflection-tools .credits{font-size:13px;line-height:1.28}
 }
+
+.copy-list{padding-inline-start:1.17em;display:grid;gap:.24em}
+.copy-list li::marker{color:var(--accent)}
+.copy-label,.copy-detail{display:block}
+.copy-label{color:var(--ink);font-weight:650}
+.hypothesis-grid .copy-label{margin-bottom:.15em}
+.redesign-features .copy-list{color:var(--muted)}
+.change-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.change-list strong{color:var(--ink)}
+.change-list .copy-list{margin-top:.3em}
+.change-list .copy-label{font-size:var(--caption-size)}
+@media(max-width:760px){
+  .redesign-features .changes{grid-column:1/-1}
+}
+@media(max-width:480px){
+  .redesign-features .copy-list{font-size:14px;line-height:1.32}
+  .change-list{column-gap:10px}
+  .findings-grid .device-result>.copy-list{grid-row:2;grid-column:1}
+}
