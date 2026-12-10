@@ -429,7 +429,7 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 }
 #deck .ring{padding:0}
 #deck .ring::after{display:none}
-#deck :is(p,.copy-list,.reflection-points) :is(strong,b):not(.copy-label){
+#deck :is(p,.copy-list,.reflection-points) :is(strong,b):not(.copy-label,.reflection-point-title){
   font-size:inherit;font-weight:inherit;color:inherit;
 }
 #deck :is(.copy-list,.reflection-points) li::marker{color:var(--muted)}
@@ -470,4 +470,10 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   #deck .scene-heading{gap:7px}
   #deck .scene-heading h2{font-size:clamp(34px,3.75vw,52px)}
   #deck .scene-body h3{font-size:clamp(20px,2vw,27px)}
+}
+
+#deck .reflection-points .reflection-point-title{
+  color:inherit;
+
+  font-weight:700;
 }
