@@ -564,14 +564,11 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   text-decoration:none;
   padding-bottom:.15em;
 }
-#deck .cue-weight{-webkit-text-stroke:.32px currentColor}
 @media(prefers-reduced-motion:no-preference){
   #deck .scene:not([hidden]) .cue-underline{animation:cue-underline .56s .18s both}
-  #deck .scene:not([hidden]) .cue-weight{animation:cue-weight .42s .18s both}
   #deck #E:not([hidden]) .bar::before{animation:cue-bars .55s .15s both}
 }
 @keyframes cue-underline{from{background-size:0 2px}to{background-size:100% 2px}}
-@keyframes cue-weight{from{-webkit-text-stroke-width:0}to{-webkit-text-stroke-width:.32px}}
 @keyframes cue-bars{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 /* Repeat the same type and spacing across channels, comparisons and reflections. */
@@ -635,3 +632,24 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   #deck #H .reflection-tools .credits>div{display:grid;gap:2px}
   #deck #H .reflection-tools dd{margin-inline-start:0}
 }
+
+/* Each emphasis follows the role of the information it points to. */
+#deck .cue-circle,#deck .cue-number{display:inline-block}
+#deck .cue-circle{position:relative;white-space:nowrap}
+#deck .cue-circle::after{
+  content:"";position:absolute;inset:-.13em -.46em -.15em;
+  border:1.5px solid var(--accent);border-radius:49% 52% 45% 54%;
+  transform:rotate(-5deg);pointer-events:none;
+}
+#deck .cue-observation{list-style:none;position:relative}
+#deck .cue-observation::before{
+  content:"✦";color:var(--accent);
+  position:absolute;left:-1.15em;top:0;
+}
+@media(prefers-reduced-motion:no-preference){
+  #deck .scene:not([hidden]) .cue-number{animation:number-focus .65s .14s both}
+  #deck .scene:not([hidden]) .cue-circle::after{animation:circle-sweep .55s .18s both}
+  #deck .scene:not([hidden]) .cue-observation::before{animation:number-focus .5s .22s both}
+}
+@keyframes number-focus{0%{transform:scale(1)}45%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes circle-sweep{from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(0)}}
