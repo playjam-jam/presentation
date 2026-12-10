@@ -4,13 +4,10 @@ const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const scenes = all(".scene");
 const chapters = all("#chapters a");
-const topbar = $(".topbar");
-const menu = $(".menu-toggle");
 const deck = $("#deck");
 const previous = $("#previous-step");
 const next = $("#next-step");
 const count = $("#hud-step");
-const demo = $("#demo-video");
 const sceneCue = new Audio("assets/playjam-scene-rim.wav");
 sceneCue.preload = "auto";
 const buildStatus = $("#build-step");
@@ -87,14 +84,6 @@ function fitScene() {
   const fit = Math.min(1, room / Math.max(1, body.offsetHeight));
   body.style.setProperty("--fit", String(fit));
 }
-function closeMenu() {
-  topbar.removeAttribute("data-open");
-  menu.setAttribute("aria-expanded", "false");
-}
-menu.addEventListener("click", () => {
-  const opened = topbar.toggleAttribute("data-open");
-  menu.setAttribute("aria-expanded", String(opened));
-});
 function applyBuild(useAnnouncement = false) {
   const build = builds[current];
   build.elements.forEach(element => {
@@ -134,18 +123,14 @@ function show(index, userAction = false, completeBuild = false) {
   chapterState(target.id);
   count.textContent = (index + 1) + " / " + scenes.length;
   applyBuild();
-  closeMenu();
   fitScene();
   requestAnimationFrame(fitScene);
   const hash = "#" + target.id;
   if (location.hash !== hash) history.replaceState(null, "", hash);
-  if (userAction && target.id === "A-2") {
-    demo.currentTime = 0;
 
-  }
 }
 function chapterState(id) {
-  const chapter = id.split("-")[0];
+  const chapter = id === "A-2" ? id : id.split("-")[0];
   chapters.forEach(link => link.setAttribute("aria-current", String(link.hash === "#" + chapter)));
 }
 function indexFromHash(hash) {
@@ -164,7 +149,6 @@ document.addEventListener("click", e => {
 previous.addEventListener("click", () => advance(-1));
 next.addEventListener("click", () => advance(1));
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { closeMenu(); return; }
   if (e.defaultPrevented || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
   const forward = e.key === "Enter" || e.key === " " || e.code === "Space" || e.key === "ArrowRight";
   const back = e.key === "ArrowLeft";
