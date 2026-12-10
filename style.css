@@ -490,10 +490,10 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 #deck figcaption>span{display:block}
 #deck figcaption b{font-size:inherit}
 #deck .reflection-points{padding-inline-start:1.2em}
-#deck .closing{padding-bottom:clamp(42px,7vh,72px)}
-#deck .closing-author{
+#deck :is(.opening,.closing){padding-bottom:clamp(42px,7vh,72px)}
+#deck .scene-credit{
   position:absolute;inset:auto 0 clamp(15px,3vh,30px);
-  text-align:center;color:#969299;
+  text-align:center;color:#a7a3aa;font-size:clamp(11px,1vw,13px);line-height:1.35;font-weight:400;
 }
 .comparison-columns{display:none}
 @media(min-width:761px){
