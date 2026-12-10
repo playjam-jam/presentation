@@ -32,8 +32,9 @@ function staff(selector, ids) {
     root.append(image);
   });
 }
-staff("#opening-staff", ["0-4","1-4","2-3","3-3","4-4","5-2"]);
-staff("#closing-staff", ["0-4","1-4","2-3","4-4"]);
+const staffNotes = ["0-4","1-4","2-3","3-3","4-4","5-2"];
+staff("#opening-staff", staffNotes);
+staff("#closing-staff", staffNotes);
 
 all("[data-icon]").forEach(node => {
   const icon = pick(node.dataset.icon);

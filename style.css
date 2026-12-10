@@ -132,15 +132,11 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   background-image:url("assets/playjam-rabbit-run.png");background-size:1300% 100%;
   background-position:0 0;
 }
-.opening:not([hidden]) .staff-rabbit{
+:is(.opening,.closing):not([hidden]) .staff-rabbit{
   animation:rabbit-cross 2.5s linear both,rabbit-hop .5s linear 5 both,
     rabbit-run .5s steps(12,end) 5 both;
 }
 @keyframes rabbit-run{to{background-position-x:100%}}
-.closing:not([hidden]) .staff-rabbit{
-  animation:rabbit-cross 3s linear infinite,rabbit-hop .6s linear infinite,
-    rabbit-run .6s steps(12,end) infinite;
-}
 @keyframes rabbit-cross{
   from{left:0;translate:-100% 0}
   to{left:100%;translate:0 0}
@@ -605,10 +601,6 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 
 #deck .scene-body .editorial-emphasis{font-weight:700}
 #deck .hypothesis-number{display:block;color:var(--accent);font-size:var(--caption-size);margin-bottom:6px}
-#deck #D .recruitment-cards article{
-  background:var(--panel);border:1px solid var(--line);border-radius:8px;
-  padding:clamp(12px,1.6vw,22px);
-}
 #deck .answer-card{display:grid;align-content:start;gap:10px}
 #deck .scene-body .answer-number{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
 #deck .answer-card h3{line-height:1.35}
@@ -649,11 +641,6 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 #deck .scene.is-leaving{z-index:2;pointer-events:none}
 #deck #C-3 .hypothesis-grid,
 #deck #E .findings-grid{gap:clamp(8px,1.6vw,20px)}
-#deck #C-3 .hypothesis-grid article,
-#deck #E .answer-card{
-  background:var(--panel);border:1px solid var(--line);border-radius:8px;
-  padding:clamp(9px,1.45vw,20px);
-}
 #deck #C-3 .hypothesis-grid article{row-gap:clamp(5px,1vh,12px)}
 @media(max-width:620px){
   #deck #C-3 .hypothesis-grid article{row-gap:5px}
@@ -669,4 +656,28 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 @keyframes hypothesis-in{
   from{opacity:0;translate:0 9px}
   to{opacity:1;translate:0 0}
+}
+
+#deck .survey-questions .questions li:nth-child(1),#deck .findings-grid article:nth-child(1){--question-tone:var(--accent)}
+#deck .survey-questions .questions li:nth-child(2),#deck .findings-grid article:nth-child(2){--question-tone:var(--keys)}
+#deck .survey-questions .questions li:nth-child(3),#deck .findings-grid article:nth-child(3){--question-tone:var(--bass)}
+#deck .survey-questions .questions li::marker,
+#deck .question-index{color:var(--question-tone);font-weight:700}
+#deck .answer-card .bar-row{gap:4px 7px}
+#deck .answer-card .bar-row b{font-size:1em;color:var(--question-tone)}
+#deck .answer-card .bar{height:5px}
+#deck .clarity-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--column-gap,14px);margin-top:8px}
+#deck .clarity-evidence div{display:grid;align-content:start;gap:6px}
+#deck .clarity-evidence p{color:var(--muted)}
+#deck .redesign-features .decision-arrow{
+  grid-column:1/-1;justify-self:center;color:var(--accent);
+  font-size:22px;line-height:1;
+}
+#deck .redesign-features:has(.decision-arrow){row-gap:clamp(8px,1.5vh,16px)}
+@media(max-width:620px){
+  #deck .findings-grid{row-gap:12px}
+  #deck .findings-grid article:last-child{grid-column:1/-1}
+  #deck .answer-card{gap:5px}
+  #deck .clarity-evidence{gap:10px}
+  #deck .clarity-evidence p{font-size:var(--caption-size)}
 }
