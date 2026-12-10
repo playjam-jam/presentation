@@ -65,8 +65,6 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
 .version-compare figure:last-child b{color:var(--accent)}
 .version-compare figcaption{text-align:center}
 .version-compare b{display:block;color:var(--ink);font-size:1.15em}
-.text-scene{max-width:900px}
-.text-scene>p{font-size:clamp(16px,2.3vw,26px)}
 .methods-grid,.visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,42px);align-items:start}
 .methods-grid article{border-top:1px solid var(--line);padding-top:clamp(7px,1.4vh,16px);display:grid;gap:6px;align-content:start}
 .methods-grid article > p:not(.eyebrow),.methods-grid li{color:var(--muted)}
@@ -115,8 +113,6 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
 #A-2 .experience-line{max-width:46em;font-size:clamp(15px,1.7vw,23px)}
 .experience-line dfn{color:var(--keys);font-style:normal;font-weight:700}
 .glyph-col .glyph-disc{transform:scale(.45)}
-.text-scene .hypothesis-flow{display:flex;align-items:center;flex-wrap:wrap;gap:.16em .5em;font-size:clamp(19px,2.75vw,38px);line-height:1.28;letter-spacing:-.045em}
-.hypothesis-flow span{font-size:.74em;color:var(--muted)}
 .evidence-board{gap:clamp(10px,2.8vw,36px)}
 .evidence-board article{border:1px solid var(--line);padding:clamp(12px,2vw,26px);border-radius:6px}
 .evidence-board article:first-child{border-top:2px solid var(--accent)}
@@ -264,4 +260,14 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
   #H .reflection-grid p{font-size:13px;line-height:1.32}
   #H .reflection-tools{gap:3px;padding-top:4px}
   #H .reflection-tools .credits{gap:2px;line-height:1.25}
+}
+
+
+.hypothesis-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,34px)}
+.hypothesis-grid article{gap:.55em}
+.hypothesis-grid article>p.fine{border-top:1px solid var(--line);padding-top:.55em;margin-top:.2em}
+@media(max-width:620px){
+  .hypothesis-grid{grid-template-columns:1fr;gap:9px}
+  .hypothesis-grid article{gap:.3em}
+  .hypothesis-grid article>p.fine{border-top:0;padding-top:0;margin-top:0}
 }
