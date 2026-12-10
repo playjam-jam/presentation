@@ -45,10 +45,11 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
 .staff{width:100%;height:clamp(80px,20vh,210px);position:relative}
 .staff::before{content:"";position:absolute;inset:15% 0;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 25%);border-bottom:1px solid var(--line)}
 .staff img{position:absolute;width:clamp(28px,6.4vw,98px);aspect-ratio:1;transform:translate(-50%,-50%)}
-.demo{width:min(100%,calc((var(--vh) - 292px)*1.777));justify-self:center}
+.demo{width:min(100%,calc((var(--vh) - 340px)*1.777));justify-self:center}
 .demo video{width:100%;height:auto;aspect-ratio:16/9;background:#050505;border:1px solid var(--line)}
 .demo figcaption{margin-top:6px}
 .demo + .text-link{justify-self:center}
+.live-entry{justify-self:center;display:flex;align-items:center;justify-content:center;gap:6px 12px;flex-wrap:wrap}.live-entry span{font-size:13px;color:var(--muted)}
 .glyph-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-block:1px solid var(--line);gap:4px}
 .glyph-col{min-width:0;padding:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:5px}
 .glyph-col + .glyph-col{border-left:1px solid var(--line)}

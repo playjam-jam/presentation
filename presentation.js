@@ -133,7 +133,7 @@ function show(index, userAction = false, completeBuild = false) {
   if (location.hash !== hash) history.replaceState(null, "", hash);
   if (userAction && target.id === "A-2") {
     demo.currentTime = 0;
-    demo.play().catch(() => {});
+
   }
 }
 function chapterState(id) {
