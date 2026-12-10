@@ -449,3 +449,25 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   #deck{--copy-near:4px;--copy-far:14px}
   #deck .redesign-features .change-list{row-gap:var(--copy-near)}
 }
+
+/* The chapter marker carries the brand color. Spacing still groups the copy. */
+#deck{
+  --ink:#fffdf8;
+  --muted:#dfdce1;
+}
+#deck .scene-heading>.eyebrow{color:var(--muted)}
+#deck .scene-heading::before{
+  content:"";width:clamp(34px,4vw,60px);height:3px;
+  background:var(--drum);
+}
+@media(min-width:761px){
+  #deck{
+    --text-size:clamp(18px,1.62vw,23px);
+    --caption-size:clamp(15px,1.24vw,18px);
+    font-size:var(--text-size);
+  }
+  #deck .scene-body :is(p,li,dd){font-weight:450}
+  #deck .scene-heading{gap:7px}
+  #deck .scene-heading h2{font-size:clamp(34px,3.75vw,52px)}
+  #deck .scene-body h3{font-size:clamp(20px,2vw,27px)}
+}
