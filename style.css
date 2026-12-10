@@ -130,9 +130,16 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
   translate:-50% 0;transform:translateY(-73%);
   background:url("assets/playjam-rabbit.png") center/contain no-repeat;image-rendering:pixelated;
 }
-.opening:not([hidden]) .staff-rabbit{
-  animation:rabbit-cross 2.5s linear both,rabbit-hop .5s linear 5 both;
+.opening .staff-rabbit{
+  width:clamp(52px,9vw,100px);aspect-ratio:1;
+  background-image:url("assets/playjam-rabbit-run.png");background-size:1300% 100%;
+  background-position:0 0;
 }
+.opening:not([hidden]) .staff-rabbit{
+  animation:rabbit-cross 2.5s linear both,rabbit-hop .5s linear 5 both,
+    rabbit-run .5s steps(12,end) 5 both;
+}
+@keyframes rabbit-run{to{background-position-x:100%}}
 .closing:not([hidden]) .staff-rabbit{
   animation:rabbit-cross 3s linear infinite,rabbit-hop .6s linear infinite;
 }
