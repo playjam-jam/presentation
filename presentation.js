@@ -75,7 +75,7 @@ if (frame && window.PLAYJAM_DEMO_SOURCE) {
   frame.srcdoc = new TextDecoder().decode(Uint8Array.from(atob(window.PLAYJAM_DEMO_SOURCE), c => c.charCodeAt(0)));
   delete window.PLAYJAM_DEMO_SOURCE;
 } else if (statusEl) {
-  statusEl.innerHTML = '연주 화면을 불러오지 못했습니다. <a href="https://playjam-jam.github.io/preview/?rev=6001c0b" target="_blank" rel="noopener">작품 웹에서 열기 ↗</a>';
+  statusEl.innerHTML = '연주 화면을 불러오지 못했습니다. <a href="https://playjam-jam.github.io/preview/?rev=415e661" target="_blank" rel="noopener">작품 웹에서 열기 ↗</a>';
 }
 
 function clearScore() { scoreRows.flat().forEach(c => { c.removeAttribute("data-on"); c.removeAttribute("data-current"); }); }
