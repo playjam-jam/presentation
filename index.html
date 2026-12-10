@@ -7,7 +7,7 @@
 <meta name="description" content="PLAY JAM이 실제 사용자 반응을 거쳐 V1에서 V3로 바뀐 과정">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="style.css?v=final-presentation-2">
+<link rel="stylesheet" href="style.css?v=layer-demo-1">
 </head>
 <body>
 <!--
@@ -52,28 +52,23 @@
     <p><kbd>Enter</kbd> 또는 <kbd>Space</kbd>로 다음 장면</p>
   </div>
 
-  <div id="stage" class="stage grid" data-step data-action="demo" tabindex="-1" aria-label="PLAY JAM 실제 시연">
+  <div id="stage" class="stage grid" data-step data-action="demo" tabindex="-1" aria-labelledby="demo-title">
     <div class="stage-side">
-      <p class="label">V3 라이브 시연</p>
-      <p class="stage-flow">한 박을 더하면 달라지는 합주</p>
-      <div class="segmented" role="group" aria-label="화면 폭">
-        <button type="button" data-width="desktop" aria-pressed="true">Desktop</button>
-        <button type="button" data-width="mobile" aria-pressed="false">Mobile</button>
-      </div>
-      <div class="stage-actions">
-        <button id="demo-play" class="button primary" type="button" disabled>네 박 시연</button>
-        <button id="demo-stop" class="button" type="button">시연 종료</button>
-      </div>
-      <div id="beat-score" class="beat-score" aria-hidden="true">
-        <div><span>박</span><b>1</b><b>2</b><b>3</b><b>4</b></div>
-        <div data-voice="drum"><span>드럼</span><b></b><b></b><b></b><b></b></div>
-        <div data-voice="keys"><span>건반</span><b></b><b></b><b></b><b></b></div>
-      </div>
-      <p id="demo-status" class="note" aria-live="polite">화면 안을 직접 눌러 연주할 수 있습니다.</p>
+      <p class="label">V3 · 연주 시연</p>
+      <h2 id="demo-title" class="stage-flow">같은 네 박에 소리 쌓기</h2>
+      <ol class="demo-layers" aria-label="영상 속 악기 추가 순서">
+        <li data-time="0.60" data-layer="drums">드럼</li>
+        <li data-time="3.71" data-layer="keys">건반</li>
+        <li data-time="7.19" data-layer="bass">베이스</li>
+      </ol>
+      <a class="button demo-live-link" href="https://playjam-jam.github.io/preview/?rev=415e661" target="_blank" rel="noopener">직접 연주하기 ↗</a>
     </div>
-    <div class="stage-frame" data-width="desktop">
-      <iframe id="demo-frame" title="PLAY JAM V3 연주 화면" allow="autoplay"></iframe>
-    </div>
+    <figure class="demo-figure">
+      <video id="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="assets/v3-layer-poster.jpg">
+        <source src="assets/v3-layer-demo.mp4" type="video/mp4">
+      </video>
+      <figcaption>최종 V3 데스크톱 화면 녹화 · 기본 비트를 끄고 악기를 하나씩 추가</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -128,7 +123,7 @@
   <p class="caption grid"><span></span><span>모바일 폭 390px 실제 화면 캡처</span></p>
   <blockquote class="hypothesis grid" data-step>
     <p class="index-label">검증 가설</p>
-    <p>사용자는 다양한 소리를 스스로 발견하고 조합하면서 재미를 느낄까?</p>
+    <p>PC에서 기호를 자유롭게 배치하면, 사용자가 소리를 스스로 찾아 조합할 수 있을까?</p>
   </blockquote>
 </section>
 
@@ -179,7 +174,6 @@
           <tr><th scope="row">첫 조작</th><td>첫 기호 입력 결과 · 걸린 시간 · 도움말 열람 · 불편했던 순간</td></tr>
           <tr><th scope="row">연주 경험</th><td>재생 시작 여부 · 첫 재생 때 기호 수 · 감상 여부</td></tr>
           <tr><th scope="row">이용 환경</th><td>체험 기기 · 입력 방식 · 사용 시간</td></tr>
-          <tr><th scope="row">기능 필요성</th><td>불필요한 기능 · 저장 단계 · 마지막 이용 단계 · 종료 이유</td></tr>
         </tbody>
       </table>
     </div>
@@ -190,7 +184,6 @@
           <tr><th scope="row">전체 세션 / 고유 사용자</th><td>185 / 111</td></tr>
           <tr><th scope="row">초대 링크</th><td>21세션 · 10명</td></tr>
           <tr><th scope="row">인스타그램 진입 링크</th><td>9세션 · 8명</td></tr>
-          <tr><th scope="row">평균 활성 시간 / 총 시간</th><td>4.3분 / 7.7분</td></tr>
           <tr><th scope="row">기기 카드</th><td>PC 153 · 모바일 28세션 (카드 합계 181)</td></tr>
         </tbody>
       </table>
@@ -345,12 +338,12 @@
   </div>
   <p class="caption grid"><span></span><span>모바일 폭 390px에서 각 버전을 실행한 화면 · V3는 최종본 연주 중 캡처</span></p>
   <div class="grid evolve-close">
-    <p class="lead" data-step>악기를 바꾸고 네 박을 누르며 소리 조합을 바로 들어볼 수 있다.</p>
+    <p class="lead" data-step>V3에서는 같은 네 박에서 악기를 바꿔 내 리듬을 다시 들어볼 수 있다.</p>
     <div class="followup" data-step>
       <p class="label">후속 체험 의견</p>
       <p class="followup-text">조작이 간단해졌다는 의견</p>
       <p class="note">가족 · 가까운 친구 · 이전 설문 참여자에게 V3를 보여준 뒤 들은 정성 의견</p>
-      <a class="button" href="#stage">V3 다시 연주하기</a>
+      <a class="button" href="#stage">V3 시연 다시 보기</a>
       <a class="button" href="assets/v3-desktop.jpg" target="_blank" rel="noopener">V3 데스크톱 화면 ↗</a>
     </div>
   </div>
@@ -394,7 +387,6 @@
 </nav>
 
 <script src="assets/icons.js"></script>
-<script src="assets/demo-engine.js"></script>
-<script src="presentation.js?v=final-presentation-2"></script>
+<script src="presentation.js?v=layer-demo-1"></script>
 </body>
 </html>

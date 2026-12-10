@@ -1,6 +1,6 @@
 /* PLAY JAM 발표 웹 · 조작
    - Enter·Space 다음 장면 · Shift와 함께 이전 · 스크롤과 연동
-   - A: 실제 V3 연주 화면(assets/demo-engine.js)을 발표 웹 안에서 실행
+   - A: 최종 V3 연주 녹화와 악기 추가 순서
    - E: 같은 13칸이 질문에 따라 다시 묶이는 분석 도판
    수치를 바꿀 때는 아래 SURVEY와 index.html의 문장을 함께 바꾼다. */
 (() => {
@@ -59,64 +59,26 @@ if (grid && ICONS.length) {
     </div>`).join("");
 }
 
-/* ── A · 실제 V3 연주 ── */
-const frame = $("#demo-frame");
+/* A · 실제 V3 연주 녹화 */
 const stage = $("#stage");
-const playBtn = $("#demo-play");
-const stopBtn = $("#demo-stop");
-const statusEl = $("#demo-status");
-const scoreRows = $$("#beat-score > div").map(row => $$("b", row));
-let demoPlaying = false;
-let lastBar = 0;
-const demoApi = () => frame?.contentWindow?.presentationDemo;
-
-if (frame && window.PLAYJAM_DEMO_SOURCE) {
-  frame.addEventListener("load", () => { playBtn.disabled = !demoApi(); });
-  const engine = new TextDecoder().decode(Uint8Array.from(atob(window.PLAYJAM_DEMO_SOURCE), c => c.charCodeAt(0)));
-  // The presentation has its own opening. The embedded welcome dialog would take keyboard focus.
-  frame.srcdoc = engine.replace("jamStart.showModal();", "");
-  delete window.PLAYJAM_DEMO_SOURCE;
-} else if (statusEl) {
-  statusEl.innerHTML = '연주 화면을 불러오지 못했습니다. <a href="https://playjam-jam.github.io/preview/?rev=415e661" target="_blank" rel="noopener">작품 웹에서 열기 ↗</a>';
+const demo = $("#demo-video");
+const layers = $$(".demo-layers [data-time]");
+function showDemoLayers() {
+  layers.forEach(layer => layer.classList.toggle("is-added", demo.currentTime >= Number(layer.dataset.time)));
 }
-
-function clearScore() { scoreRows.flat().forEach(c => { c.removeAttribute("data-on"); c.removeAttribute("data-current"); }); }
-function onDemoEvent(e) {
-  if (e.type === "beat") {
-    if (lastBar !== e.bar) { lastBar = e.bar; statusEl.textContent = e.bar === 1 ? "첫 바퀴 · 드럼" : "두 번째 바퀴 · 드럼 + 건반"; }
-    scoreRows.forEach(row => row.forEach((c, i) => { c.dataset.current = String(i === e.beat); }));
-    scoreRows[1][e.beat].dataset.on = String(e.drum);
-    scoreRows[2][e.beat].dataset.on = String(e.keys);
-    return;
-  }
-  statusEl.textContent = e.type === "finished" ? "시연 완료 · 화면 안을 직접 눌러 이어서 연주할 수 있습니다." : "소리를 열지 못했습니다. 네 박 시연을 다시 눌러 주세요.";
-  scoreRows.flat().forEach(c => c.removeAttribute("data-current"));
-  demoPlaying = false;
-  playBtn.textContent = "다시 시연";
-}
+demo.addEventListener("timeupdate", showDemoLayers);
+demo.addEventListener("seeked", showDemoLayers);
 function startDemo() {
-  const api = demoApi();
-  if (!api) return;
-  clearScore(); lastBar = 0;
-  demoPlaying = true;
-  playBtn.textContent = "다시 시연";
-  statusEl.textContent = "시연 준비";
-  api.play(onDemoEvent);
+  demo.currentTime = 0;
+  showDemoLayers();
+  demo.play().catch(() => {});
 }
-function stopDemo(message) {
-  demoApi()?.stop();
-  if (demoPlaying || message) statusEl.textContent = message || "시연 종료";
-  demoPlaying = false;
-  scoreRows.flat().forEach(c => c.removeAttribute("data-current"));
+function stopDemo() {
+  demo.pause();
 }
-playBtn?.addEventListener("click", startDemo);
-stopBtn?.addEventListener("click", () => { stopDemo("시연 종료"); });
-$$(".segmented button").forEach(btn => btn.addEventListener("click", () => {
-  $$(".segmented button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-  $(".stage-frame").dataset.width = btn.dataset.width;
-}));
-// 시연 구간을 벗어나면 소리를 멈춘다
-new IntersectionObserver(([en]) => { if (!en.isIntersecting) stopDemo(); }, { threshold: 0 }).observe(stage);
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) stopDemo();
+}).observe(stage);
 
 /* ── D · 영상: 화면에 보일 때만 음소거 재생, 벗어나면 정지 ── */
 const reel = $("#reel");
@@ -324,7 +286,7 @@ function goTo(i) {
   scrollTo({ top: scrollY + rect.top - offset, behavior: reduceMotion ? "instant" : "smooth" });
   if (el.dataset.action === "demo") {
     stage.focus({ preventScroll: true });
-    if (!playBtn.disabled) startDemo();
+    startDemo();
   }
 }
 addEventListener("scroll", () => {
@@ -358,6 +320,4 @@ document.addEventListener("keydown", e => {
   if (!e.repeat) goTo(pointer + (e.shiftKey ? -1 : 1));
 });
 setStep(stepFromPosition());
-// iframe 안을 누른 뒤에도 Enter가 발표 진행으로 돌아오도록, 바깥을 누르면 포커스 회수
-document.addEventListener("pointerdown", e => { if (!e.target.closest("iframe")) frame?.blur(); });
 })();
