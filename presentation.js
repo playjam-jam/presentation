@@ -1,5 +1,5 @@
 /* PLAY JAM 발표 웹 · 조작
-   - Enter 다음 설명 단위 · Shift+Enter 이전 · 스크롤과 연동
+   - Enter·Space 다음 장면 · Shift와 함께 이전 · 스크롤과 연동
    - A: 실제 V3 연주 화면(assets/demo-engine.js)을 발표 웹 안에서 실행
    - E: 같은 13칸이 질문에 따라 다시 묶이는 분석 도판
    수치를 바꿀 때는 아래 SURVEY와 index.html의 문장을 함께 바꾼다. */
@@ -72,7 +72,9 @@ const demoApi = () => frame?.contentWindow?.presentationDemo;
 
 if (frame && window.PLAYJAM_DEMO_SOURCE) {
   frame.addEventListener("load", () => { playBtn.disabled = !demoApi(); });
-  frame.srcdoc = new TextDecoder().decode(Uint8Array.from(atob(window.PLAYJAM_DEMO_SOURCE), c => c.charCodeAt(0)));
+  const engine = new TextDecoder().decode(Uint8Array.from(atob(window.PLAYJAM_DEMO_SOURCE), c => c.charCodeAt(0)));
+  // The presentation has its own opening. The embedded welcome dialog would take keyboard focus.
+  frame.srcdoc = engine.replace("jamStart.showModal();", "");
   delete window.PLAYJAM_DEMO_SOURCE;
 } else if (statusEl) {
   statusEl.innerHTML = '연주 화면을 불러오지 못했습니다. <a href="https://playjam-jam.github.io/preview/?rev=415e661" target="_blank" rel="noopener">작품 웹에서 열기 ↗</a>';
@@ -248,7 +250,6 @@ const index = $("#index");
 const toggle = $("#index-toggle");
 const navLinks = $$("#index-list a");
 const chapters = $$("main > .chapter");
-const hudChapter = $("#hud-chapter");
 const progress = $("#progress span");
 let hideTimer;
 addEventListener("mousemove", e => {
@@ -266,52 +267,97 @@ function onScroll() {
   syncAnalysis();
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
   progress.style.width = (max > 0 ? y / max * 100 : 0) + "%";
-  document.body.classList.toggle("at-top", y < 40);
   let cur = chapters[0];
   for (const ch of chapters) if (ch.getBoundingClientRect().top < innerHeight * .4) cur = ch;
-  hudChapter.textContent = cur.id;
   navLinks.forEach(a => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + cur.id)));
 }
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-/* ── Enter 발표 진행 ── */
+/* 발표 장면 이동 */
 const steps = $$("[data-step]");
-let pointer = -1, autoScrolling = false, autoTimer;
+const previousStep = $("#previous-step");
+const nextStep = $("#next-step");
+const stepCount = $("#hud-step");
+let pointer = 0;
+let pendingStep = null;
+let advanceTimer;
+let sceneAnimation;
+
 function stepFromPosition() {
-  const line = innerHeight * .6;
-  let idx = -1;
-  steps.forEach((el, i) => { if (el.getBoundingClientRect().top < line) idx = i; });
-  return idx;
+  if (scrollY < 12) return 0;
+  const line = innerHeight * .56;
+  return Math.max(0, steps.findLastIndex(el => el.getBoundingClientRect().top < line));
+}
+function setStep(i) {
+  steps[pointer]?.removeAttribute("data-presenting");
+  pointer = i;
+  steps[i].setAttribute("data-presenting", "");
+  previousStep.setAttribute("aria-disabled", String(i === 0));
+  nextStep.setAttribute("aria-disabled", String(i === steps.length - 1));
+  stepCount.textContent = `${i + 1} / ${steps.length}`;
+}
+function releaseScroll() {
+  pendingStep = null;
+  clearTimeout(advanceTimer);
 }
 function goTo(i) {
   if (i < 0 || i >= steps.length) return;
-  pointer = i;
+  const direction = i < pointer ? -1 : 1;
   const el = steps[i];
-  const r = el.getBoundingClientRect();
-  const isScrollyStep = el.classList.contains("step");
-  const offset = isScrollyStep
-    ? (innerWidth <= 720 ? innerHeight * .58 : innerHeight / 2 - Math.min(r.height, innerHeight * .7) / 2)
-    : (el.id === "stage" ? 16 : innerHeight * .16);
-  autoScrolling = true;
-  clearTimeout(autoTimer);
-  autoTimer = setTimeout(() => { autoScrolling = false; }, 1100);
-  scrollTo({ top: scrollY + r.top - offset, behavior: reduceMotion ? "auto" : "smooth" });
-  if (el.dataset.action === "demo" && !playBtn.disabled) { stage.focus({ preventScroll: true }); startDemo(); }
+  const rect = el.getBoundingClientRect();
+  const analysis = el.classList.contains("step");
+  const offset = analysis
+    ? (mobileLayout.matches ? Math.max(innerHeight * .52, Math.min(figure.getBoundingClientRect().height + 28, innerHeight * .63)) :
+        Math.max(42, (innerHeight - Math.min(rect.height, innerHeight * .7)) / 2 - 12))
+    : (el.id === "stage" ? 16 : Math.min(94, innerHeight * .12));
+  setStep(i);
+  pendingStep = i;
+  clearTimeout(advanceTimer);
+  advanceTimer = setTimeout(releaseScroll, 850);
+  if (el !== stage) stopDemo();
+  if (!reduceMotion && el !== stage) {
+    sceneAnimation?.cancel();
+    sceneAnimation = el.animate([{ opacity: .76, translate: `0 ${direction * 8}px` }, { opacity: 1, translate: "0 0" }],
+      { duration: 220, easing: "ease-out" });
+  }
+  scrollTo({ top: scrollY + rect.top - offset, behavior: reduceMotion ? "instant" : "smooth" });
+  if (el.dataset.action === "demo") {
+    stage.focus({ preventScroll: true });
+    if (!playBtn.disabled) startDemo();
+  }
 }
-addEventListener("scroll", () => { if (!autoScrolling) pointer = stepFromPosition(); }, { passive: true });
+addEventListener("scroll", () => {
+  if (pendingStep === null) {
+    const i = stepFromPosition();
+    if (i !== pointer) setStep(i);
+  }
+}, { passive: true });
+addEventListener("wheel", releaseScroll, { passive: true });
+addEventListener("touchstart", releaseScroll, { passive: true });
+
+previousStep.addEventListener("click", () => goTo(pointer - 1));
+nextStep.addEventListener("click", () => goTo(pointer + 1));
+navLinks.forEach(link => link.addEventListener("click", e => {
+  const chapter = $(link.hash);
+  const i = steps.findIndex(el => chapter?.contains(el));
+  if (i < 0) return;
+  e.preventDefault();
+  goTo(i);
+  link.blur();
+}));
 $("#opening-play").addEventListener("click", e => {
   e.preventDefault();
   goTo(steps.indexOf(stage));
-  if (playBtn.disabled) stage.focus({ preventScroll: true });
 });
 document.addEventListener("keydown", e => {
-  if (e.key !== "Enter" || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.target.closest("a, button, input, textarea, select, video, [contenteditable], [role=tab]")) return;
+  if ((e.key !== "Enter" && e.code !== "Space" && e.key !== " ") || e.defaultPrevented ||
+      e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest("a, button, input, textarea, select, video, audio, [contenteditable], [role=tab]")) return;
   e.preventDefault();
-  if (pointer < 0 && !autoScrolling) pointer = stepFromPosition();
-  goTo(pointer + (e.shiftKey ? -1 : 1));
+  if (!e.repeat) goTo(pointer + (e.shiftKey ? -1 : 1));
 });
+setStep(stepFromPosition());
 // iframe 안을 누른 뒤에도 Enter가 발표 진행으로 돌아오도록, 바깥을 누르면 포커스 회수
 document.addEventListener("pointerdown", e => { if (!e.target.closest("iframe")) frame?.blur(); });
 })();
