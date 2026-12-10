@@ -43,7 +43,10 @@ names.forEach((name, group) => {
   col.append(caption);
   for (let i=0; i<6; i++) {
     const icon = pick(group + "-" + i);
-    if (icon) col.append(iconImage(icon));
+    if (!icon) continue;
+    const image = iconImage(icon);
+    if (i === 0) image.classList.add("glyph-disc");
+    col.append(image);
   }
   $("#glyph-grid").append(col);
 });
@@ -54,26 +57,19 @@ all("[data-icon]").forEach(node => {
   node.append(iconImage(icon));
 });
 
-const tabButtons = all(".study-tabs button");
-function chooseTab(tab) {
-  tabButtons.forEach(button => {
-    const active = tab === button;
-    button.setAttribute("aria-selected", String(active));
-    button.tabIndex = active ? 0 : -1;
-    document.getElementById(button.getAttribute("aria-controls")).hidden = !active;
-  });
-  fitScene();
-}
-tabButtons.forEach((tab, index) => {
-  tab.addEventListener("click", () => chooseTab(tab));
-  tab.addEventListener("keydown", e => {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    e.preventDefault();
-    const another = tabButtons[1 - index];
-    chooseTab(another);
-    another.focus();
-  });
+const reel = $(".reel video");
+const reelControl = $(".reel-play");
+reelControl.addEventListener("click", () => {
+  if (reel.paused) reel.play().catch(() => {});
+  else reel.pause();
 });
+function updateReelControl() {
+  reelControl.textContent = reel.paused ? "▶" : "Ⅱ";
+  reelControl.setAttribute("aria-label", reel.paused ? "릴스 재생" : "릴스 일시정지");
+}
+reel.addEventListener("play", updateReelControl);
+reel.addEventListener("pause", updateReelControl);
+reel.addEventListener("ended", updateReelControl);
 
 function fitScene() {
   const scene = scenes[current];
@@ -117,7 +113,8 @@ function chapterState(id) {
   chapters.forEach(link => link.setAttribute("aria-current", String(link.hash === "#" + chapter)));
 }
 function indexFromHash(hash) {
-  return scenes.findIndex(scene => "#" + scene.id === hash);
+  const sceneHash = {"#F-2":"#F", "#H-2":"#H"}[hash] ?? hash;
+  return scenes.findIndex(scene => "#" + scene.id === sceneHash);
 }
 document.addEventListener("click", e => {
   const link = e.target.closest('a[href^="#"]');
