@@ -634,22 +634,39 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 }
 
 /* Each emphasis follows the role of the information it points to. */
-#deck .cue-circle,#deck .cue-number{display:inline-block}
+#deck .cue-circle{display:inline-block}
 #deck .cue-circle{position:relative;white-space:nowrap}
 #deck .cue-circle::after{
   content:"";position:absolute;inset:-.13em -.46em -.15em;
   border:1.5px solid var(--accent);border-radius:49% 52% 45% 54%;
   transform:rotate(-5deg);pointer-events:none;
 }
-#deck .cue-observation{list-style:none;position:relative}
-#deck .cue-observation::before{
-  content:"✦";color:var(--accent);
-  position:absolute;left:-1.15em;top:0;
+@media(prefers-reduced-motion:no-preference){
+  #deck .scene:not([hidden]) .cue-circle::after{animation:circle-sweep .55s .18s both}
+}
+@keyframes circle-sweep{from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(0)}}
+
+#deck .scene.is-leaving{z-index:2;pointer-events:none}
+#deck #C-3 .hypothesis-grid,
+#deck #E .findings-grid{gap:clamp(8px,1.6vw,20px)}
+#deck #C-3 .hypothesis-grid article,
+#deck #E .answer-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:clamp(9px,1.45vw,20px);
+}
+#deck #C-3 .hypothesis-grid article{row-gap:clamp(5px,1vh,12px)}
+@media(max-width:620px){
+  #deck #C-3 .hypothesis-grid article{row-gap:5px}
 }
 @media(prefers-reduced-motion:no-preference){
-  #deck .scene:not([hidden]) .cue-number{animation:number-focus .65s .14s both}
-  #deck .scene:not([hidden]) .cue-circle::after{animation:circle-sweep .55s .18s both}
-  #deck .scene:not([hidden]) .cue-observation::before{animation:number-focus .5s .22s both}
+  #deck #C-3:not([hidden],.is-leaving) .hypothesis-grid article{
+    animation:hypothesis-in .24s ease-out both;
+    animation-delay:calc(.1s + var(--card-order,0)*.14s);
+  }
+  #deck #C-3 .hypothesis-grid article:nth-child(2){--card-order:1}
+  #deck #C-3 .hypothesis-grid article:nth-child(3){--card-order:2}
 }
-@keyframes number-focus{0%{transform:scale(1)}45%{transform:scale(1.15)}100%{transform:scale(1)}}
-@keyframes circle-sweep{from{clip-path:inset(0 100% 100% 0)}to{clip-path:inset(0)}}
+@keyframes hypothesis-in{
+  from{opacity:0;translate:0 9px}
+  to{opacity:1;translate:0 0}
+}

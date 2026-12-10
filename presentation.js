@@ -12,6 +12,8 @@ const sceneCue = new Audio("assets/playjam-scene-rim.wav");
 sceneCue.preload = "auto";
 const pick = id => (window.JAM_ICONS || []).find(item => item.id === id);
 let current = 0;
+let leaving = null;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function iconImage(icon) {
   const image = new Image();
@@ -48,14 +50,47 @@ function fitScene() {
   const fit = Math.min(1, room / Math.max(1, body.offsetHeight));
   body.style.setProperty("--fit", String(fit));
 }
+function finishExit() {
+  if (!leaving) return;
+  const {scene, animation} = leaving;
+  leaving = null;
+  animation.cancel();
+  scene.hidden = true;
+  scene.inert = false;
+  scene.removeAttribute("aria-hidden");
+  scene.classList.remove("is-leaving");
+}
+function animateTurn(old, target, direction, byChapter) {
+  const entrance = byChapter ? `${direction * 18}px 0` : `0 ${direction * 14}px`;
+  const exit = byChapter ? `${direction * -16}px 0` : `0 ${direction * -9}px`;
+  old.classList.add("is-leaving");
+  old.setAttribute("aria-hidden", "true");
+  old.inert = true;
+  const animation = old.animate(
+    [{opacity: 1, translate: "0 0"}, {opacity: 0, translate: exit}],
+    {duration: 150, easing: "ease-in"}
+  );
+  leaving = {scene: old, animation};
+  animation.onfinish = () => {
+    if (leaving?.animation === animation) finishExit();
+  };
+  target.animate(
+    [{opacity: .35, translate: entrance}, {opacity: 1, translate: "0 0"}],
+    {duration: 240, easing: "ease-out"}
+  );
+}
 function advance(direction) {
   show(current + direction, true);
 }
-function show(index, userAction = false) {
+function show(index, userAction = false, byChapter = false) {
   if (index < 0 || index >= scenes.length) return;
+  finishExit();
   const old = scenes[current];
   const target = scenes[index];
-  if (old !== target) {
+  const direction = Math.sign(index - current);
+  const shouldAnimate = direction && userAction && !reduceMotion.matches && typeof old.animate === "function";
+  if (direction) {
+    old.getAnimations().forEach(animation => animation.cancel());
     old.querySelectorAll("video").forEach(video => video.pause());
     if (userAction) {
       sceneCue.currentTime = 0;
@@ -63,7 +98,8 @@ function show(index, userAction = false) {
     }
   }
   current = index;
-  scenes.forEach((scene, i) => { scene.hidden = i !== index; });
+  scenes.forEach((scene, i) => { scene.hidden = i !== index && !(shouldAnimate && scene === old); });
+  if (shouldAnimate) animateTurn(old, target, direction, byChapter);
   chapterState(target.id);
   count.textContent = (index + 1) + " / " + scenes.length;
   previous.setAttribute("aria-disabled", String(index === 0));
@@ -88,7 +124,7 @@ document.addEventListener("click", e => {
   const index = indexFromHash(link.hash);
   if (index < 0) return;
   e.preventDefault();
-  show(index, true);
+  show(index, true, true);
   link.blur();
 });
 previous.addEventListener("click", () => advance(-1));
