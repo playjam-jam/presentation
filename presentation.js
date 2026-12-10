@@ -39,42 +39,12 @@ function staff(selector, ids) {
 staff("#opening-staff", ["0-4","1-4","2-3","3-3","4-4","5-2"]);
 staff("#closing-staff", ["0-4","1-4","2-3","4-4"]);
 
-const names = ["드럼","신디사이저","베이스 기타","어쿠스틱 기타","클린 일렉트릭 기타","디스토션 일렉트릭 기타"];
-names.forEach((name, group) => {
-  const col = document.createElement("div");
-  col.className = "glyph-col";
-  const caption = document.createElement("p");
-  caption.textContent = name;
-  col.append(caption);
-  for (let i=0; i<6; i++) {
-    const icon = pick(group + "-" + i);
-    if (!icon) continue;
-    const image = iconImage(icon);
-    if (i === 0) image.classList.add("glyph-disc");
-    col.append(image);
-  }
-  $("#glyph-grid").append(col);
-});
 all("[data-icon]").forEach(node => {
   const icon = pick(node.dataset.icon);
   if (!icon) return;
   node.setAttribute("aria-hidden", "true");
   node.append(iconImage(icon));
 });
-
-const reel = $(".reel video");
-const reelControl = $(".reel-play");
-reelControl.addEventListener("click", () => {
-  if (reel.paused) reel.play().catch(() => {});
-  else reel.pause();
-});
-function updateReelControl() {
-  reelControl.textContent = reel.paused ? "▶" : "Ⅱ";
-  reelControl.setAttribute("aria-label", reel.paused ? "릴스 재생" : "릴스 일시정지");
-}
-reel.addEventListener("play", updateReelControl);
-reel.addEventListener("pause", updateReelControl);
-reel.addEventListener("ended", updateReelControl);
 
 function fitScene() {
   const scene = scenes[current];
@@ -130,11 +100,11 @@ function show(index, userAction = false, completeBuild = false) {
 
 }
 function chapterState(id) {
-  const chapter = id === "A-2" ? id : id.split("-")[0];
-  chapters.forEach(link => link.setAttribute("aria-current", String(link.hash === "#" + chapter)));
+  const chapter = ["A-2","C-2","C-3"].includes(id) ? (id === "A-2" ? "#A-2" : "#C-2") : "#" + id.split("-")[0];
+  chapters.forEach(link => link.setAttribute("aria-current", String(link.hash === chapter)));
 }
 function indexFromHash(hash) {
-  const sceneHash = {"#F-2":"#F", "#H-2":"#H"}[hash] ?? hash;
+  const sceneHash = {"#C":"#B", "#D-2":"#D", "#D-3":"#D", "#E-3":"#E-2", "#F-2":"#F", "#H-2":"#H"}[hash] ?? hash;
   return scenes.findIndex(scene => "#" + scene.id === sceneHash);
 }
 document.addEventListener("click", e => {
