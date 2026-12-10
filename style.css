@@ -531,11 +531,27 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
     --subheading-size:calc(var(--credit-size)*1.75);
     --scene-title-size:calc(var(--credit-size)*3);
   }
-  #deck .scene:not(.opening,.closing){
-    align-items:center;padding-block:var(--scene-inset);
-  }
-  #deck .scene:not(.opening,.closing) .scene-body{transform-origin:center}
   #deck :is(.opening,.closing){padding-block:clamp(35px,5vh,56px)}
   #deck .scene-heading h2{font-size:var(--scene-title-size)}
   #deck .scene-body h3{font-size:var(--subheading-size)}
+}
+
+/* Match the heading start line across the presentation's content scenes. */
+#deck{
+  --content-top:var(--scene-inset,20px);
+  --content-heading-gap:7px;
+}
+#deck .scene:not(.opening,.closing){
+  align-items:start;
+  padding-top:var(--content-top);
+}
+#deck .scene:not(.opening,.closing) .scene-heading{gap:var(--content-heading-gap)}
+#deck .scene:not(.opening,.closing) .scene-heading:not(:has(>.eyebrow))>h2{
+  margin-top:calc(var(--caption-size)*1.4 + var(--content-heading-gap));
+}
+@media(max-width:480px){
+  #deck{--content-heading-gap:5px}
+}
+@media(max-width:360px){
+  #deck{--content-top:12px}
 }
