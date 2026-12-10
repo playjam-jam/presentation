@@ -415,3 +415,37 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   .redesign-layout .swap-screens figure{justify-items:start}
   .redesign-layout .swap-screens img{width:auto;height:clamp(78px,13vh,124px);border:1px solid var(--line)}
 }
+
+/* Space groups related copy. Headings retain their reading hierarchy. */
+#deck{
+  --copy-near:6px;
+  --copy-far:clamp(18px,3vh,30px);
+}
+#deck :is(.methods-grid article,.survey-panel,.reflection-tools,.redesign-features article,.change-list>li,.hypothesis-grid article>p.fine){
+  border:0;background:transparent;padding:0;
+}
+#deck :is(.underline,.hand-underline){
+  background:none;padding-bottom:0;animation:none;
+}
+#deck .ring{padding:0}
+#deck .ring::after{display:none}
+#deck :is(p,.copy-list,.reflection-points) :is(strong,b):not(.copy-label){
+  font-size:inherit;font-weight:inherit;color:inherit;
+}
+#deck :is(.copy-list,.reflection-points) li::marker{color:var(--muted)}
+#deck :is(.methods-grid article,.survey-panel,.redesign-features article){gap:var(--copy-near)}
+#deck :is(.methods-grid,.findings-grid,.redesign-features){row-gap:var(--copy-far)}
+#deck .hypothesis-grid{row-gap:var(--copy-near)}
+#deck .hypothesis-grid article>p.fine{margin-top:var(--copy-near)}
+#deck .reflection-tools{margin-top:var(--copy-near)}
+#deck .reflection-points{gap:12px}
+#deck .redesign-features .change-list{row-gap:var(--copy-far)}
+#deck .change-list>li>strong::before{background:var(--muted)}
+#deck .change-list .copy-label,
+#deck .change-list .copy-list li:last-child{color:inherit}
+#deck .change-list .copy-label{font-size:inherit;margin-bottom:var(--copy-near)}
+#deck .findings-grid .device-result strong{font-size:inherit;line-height:inherit}
+@media(max-width:760px){
+  #deck{--copy-near:4px;--copy-far:14px}
+  #deck .redesign-features .change-list{row-gap:var(--copy-near)}
+}
