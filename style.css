@@ -148,7 +148,31 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
 .credits dd{color:var(--muted)}
 .followup-inline{border-top:1px solid var(--line);padding-top:.65em;display:grid;gap:.25em}
 .followup-inline h3{font-size:clamp(15px,1.85vw,24px)}
-#closing-staff .staff-rabbit{position:absolute;z-index:1;top:63%;left:49%;width:clamp(48px,10vw,126px);aspect-ratio:112/96;transform:translate(-50%,-72%);background:url("assets/playjam-rabbit.png") center/contain no-repeat;image-rendering:pixelated}
+.rabbit-track{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.staff-rabbit{
+  position:absolute;top:76%;left:50%;width:clamp(42px,8vw,92px);aspect-ratio:112/96;
+  translate:-50% 0;transform:translateY(-73%);
+  background:url("assets/playjam-rabbit.png") center/contain no-repeat;image-rendering:pixelated;
+}
+.opening:not([hidden]) .staff-rabbit{
+  animation:rabbit-cross 2.5s linear both,rabbit-hop .5s linear 5 both;
+}
+.closing:not([hidden]) .staff-rabbit{
+  animation:rabbit-cross 3s linear infinite,rabbit-hop .6s linear infinite;
+}
+@keyframes rabbit-cross{
+  from{left:0;translate:-100% 0}
+  to{left:100%;translate:0 0}
+}
+@keyframes rabbit-hop{
+  0%,100%{transform:translateY(-73%) rotate(0deg)}
+  23%{transform:translateY(-99%) rotate(-9deg);animation-timing-function:ease-out}
+  48%{transform:translateY(-120%) rotate(-5deg);animation-timing-function:ease-in}
+  79%{transform:translateY(-97%) rotate(4deg)}
+}
+.closing-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.closing-actions .button:not(.primary):hover{border-color:var(--ink)}
+
 .decisions article{transition:border-color .25s}
 .decisions[data-active] article:nth-child(1){border-color:var(--accent)}
 .decisions[data-active] article:nth-child(2){border-color:var(--bass)}
