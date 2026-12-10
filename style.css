@@ -670,9 +670,10 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 #deck .clarity-evidence div{display:grid;align-content:start;gap:6px}
 #deck .clarity-evidence p{color:var(--muted)}
 #deck .redesign-features .decision-arrow{
-  grid-column:1/-1;justify-self:center;color:var(--accent);
-  font-size:22px;line-height:1;
+  display:grid;grid-column:1/-1;justify-self:center;
+  width:clamp(32px,4vw,52px);
 }
+.decision-arrow svg{display:block;width:100%;height:auto}
 #deck .redesign-features:has(.decision-arrow){row-gap:clamp(8px,1.5vh,16px)}
 @media(max-width:620px){
   #deck .findings-grid{row-gap:12px}
@@ -681,3 +682,16 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   #deck .clarity-evidence{gap:10px}
   #deck .clarity-evidence p{font-size:var(--caption-size)}
 }
+
+/* Keep paragraphs readable without disturbing the common slide start line. */
+#deck .scene-body p:not(.fine,.eyebrow){text-wrap:pretty}
+#deck #H .reflection-grid article{row-gap:clamp(8px,1.25vh,13px)}
+#deck #H .reflection-grid article>p{line-height:1.58}
+#deck #H .reflection-grid article>p+p{margin-block-start:2px}
+@media(max-width:620px){
+  #deck #H .reflection-grid article{row-gap:6px}
+  #deck #H .reflection-grid article>p{line-height:1.44}
+  #deck #H .reflection-grid article>p+p{margin-block-start:0}
+}
+
+.brand-inline{white-space:nowrap}

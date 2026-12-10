@@ -7,7 +7,7 @@
 <meta name="description" content="PLAY JAM의 출발점, 사용자 반응과 디자인 결정, V3 결과">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="style.css?v=flat-evidence-1">
+<link rel="stylesheet" href="style.css?v=submission-final-1">
 </head>
 <body>
 <header class="topbar">
@@ -192,7 +192,18 @@
           <h3>나의 판단</h3>
           <p>모바일에서 누를 자리가 먼저 보여야 했다. 화면에 대한 좋은 반응을 바탕으로 <strong class="cue-underline editorial-emphasis">소리에 반응하는 그래픽과 합주 경험</strong>은 살리기로 했다.</p>
         </article>
-        <p class="decision-arrow" aria-hidden="true">↓</p>
+        <div class="decision-arrow" aria-hidden="true">
+          <svg viewBox="0 0 52 60" fill="none" focusable="false">
+            <defs>
+              <linearGradient id="decision-arrow-gradient" x1="26" y1="4" x2="26" y2="54" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#69d8ff" stop-opacity=".28"/>
+                <stop offset=".52" stop-color="#dca6ff"/>
+                <stop offset="1" stop-color="#ff91a6"/>
+              </linearGradient>
+            </defs>
+            <path d="M26 5v48M9 36l17 17 17-17" stroke="url(#decision-arrow-gradient)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <article class="changes">
           <h3>구체적으로 바꾼 방법</h3>
           <div class="comparison-columns" aria-hidden="true"><span>변경 전</span><span>변경 후</span></div>
@@ -247,14 +258,19 @@
       <div class="methods-grid reflection-grid">
         <article>
           <h3>어려웠던 점</h3>
-          <p><strong class="cue-underline editorial-emphasis">연주를 끊지 않으면서 악기를 쉽게 바꿀 수 있게</strong> 만드는 일이 어려웠다. 직접 만든 소리가 아니어서 하나씩 겹쳐 들으며 어울리는 조합을 찾는 데도 시간이 걸렸다. 여러 번 고치다 보니 내 귀가 익숙해져서, 어느 버전이 더 나은지 주변 사람들에게 다시 비교해 달라고 부탁했다.</p>
+          <p><strong class="cue-underline editorial-emphasis">연주를 끊지 않으면서 악기를 쉽게 바꿀 수 있게</strong> 만드는 일이 어려웠다. 기존 소리를 하나씩 겹쳐 들으며 어울리는 조합을 찾는 데도 시간이 걸렸다.</p>
+          <p>여러 번 고치다 보니 차이를 판단하기 어려워, 주변 사람들에게 버전을 다시 비교해 달라고 부탁했다.</p>
         </article>
         <article>
           <h3>달라진 점</h3>
-          <p>이 웹을 만들고 나서 작업을 점검하는 순서가 달라졌다. 앞으로는 <strong class="cue-underline editorial-emphasis">처음 쓰는 사람이 도움 없이 첫 행동을 할 수 있는지</strong>부터 일찍 살펴보려 한다. 내가 익숙해진 화면일수록 다른 사람이 어디서 망설이는지 먼저 보고 수정할 순서를 정하려 한다.</p></article>
+          <p>여러 수업에서 AI를 쓰는 방법을 다르게 배웠다. <span class="brand-inline">PLAY JAM</span>을 만들면서 그 방법들을 실제 작업에 써보고, AI와 작업할 때 지킬 기본을 잡을 수 있었다.</p>
+          <p>앞으로는 무엇을 확인할지 먼저 정하고, <strong class="cue-underline editorial-emphasis">어디까지 AI에 맡길지</strong> 생각하려 한다. 시안을 비교하고 결과를 구현할 때는 AI의 도움을 받고, 무엇을 바꿀지는 사용자의 반응을 보고 내가 판단하려 한다.</p>
+        </article>
         <article>
           <h3>아쉬웠던 점</h3>
-          <p>V3를 다시 보여줬을 때 조작이 간단해졌다는 의견을 들었다. 다만 <strong class="cue-underline editorial-emphasis">처음 쓰는 모바일 사용자에게 같은 과제를 줘서</strong> 이전 버전과 비교해 보지는 못했다. 다음에는 아무 설명 없이 시작했을 때 어디에서 망설이는지 직접 보고 싶다.</p></article>
+          <p>V3를 다시 보여줬을 때 조작이 간단해졌다는 의견을 들었다. <strong class="cue-underline editorial-emphasis">처음 쓰는 모바일 사용자에게 같은 과제를 줘서</strong> 이전 버전과 비교해 보지는 못했다.</p>
+          <p>다음에는 아무 설명 없이 시작했을 때, 첫 소리를 내기까지 어디에서 망설이는지 직접 보고 싶다.</p>
+        </article>
       </div>
       <aside class="reflection-tools" aria-labelledby="reflection-tools-title">
         <h3 id="reflection-tools-title">AI 활용과 직접 결정</h3>
