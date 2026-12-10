@@ -7,7 +7,7 @@
 <meta name="description" content="PLAY JAM의 출발점, 사용자 반응과 디자인 결정, V3 결과">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="style.css?v=presentation-review-1">
+<link rel="stylesheet" href="style.css?v=story-and-evidence-1">
 </head>
 <body>
 <header class="topbar">
@@ -29,7 +29,7 @@
 
   <section id="A-2" class="scene" aria-labelledby="demo-title" hidden>
     <div class="scene-body">
-      <header class="scene-heading"><p class="eyebrow">작품 소개</p><h2 id="demo-title">네 박으로 만드는 그래픽 합주</h2><p>PLAY JAM은 네 박의 칸을 눌러 소리를 쌓는 웹 악기다. 악기와 루프를 바꾸면 합주의 소리와 무대 그래픽도 함께 변한다.</p></header>
+      <header class="scene-heading"><p class="eyebrow">작품 소개</p><h2 id="demo-title">네 박으로 만드는 그래픽 합주</h2><p>PLAY JAM은 네 박의 칸을 눌러 소리를 쌓는 웹 악기다.<br>악기와 루프를 바꾸면 합주의 소리와 무대 그래픽도 함께 변한다.</p></header>
       <div class="intro-gallery">
         <figure><img src="assets/v3-arrows-desktop.jpg" width="1280" height="720" alt="PLAY JAM V3의 그래픽 무대와 악기별 네 박 입력 화면"><figcaption>V3 데스크톱 화면</figcaption></figure>
         <figure><img src="assets/v3-rabbit-jam-card.png" width="1200" height="1600" alt="토끼와 여러 색의 꽃, 네 박에 쌓은 악기 기호가 담긴 합주 카드"><figcaption><span>저장한 합주 이미지 (PNG)</span></figcaption></figure>
@@ -48,7 +48,7 @@
         </figure>
         <aside class="version-notes">
           <div><h3>출발점</h3><p>일렉기타로 밴드 합주를 하며, 각자 다른 소리를 보탤 때 곡이 달라지는 재미를 느꼈다.</p></div>
-          <div><h3>첫 시안</h3><p>악기를 배운 적 없어도 기호를 놓고, 내가 조합한 소리를 합주로 들어볼 수 있는 그래픽 악보.</p></div>
+          <div><h3>첫 시안</h3><p>악기를 배운 적 없어도 <strong class="cue-underline editorial-emphasis">기호를 놓고 내가 조합한 소리를 합주로 듣는</strong> 그래픽 악보를 만들고 싶었다.</p></div>
           <div class="version-glyphs" aria-label="드럼, 신디사이저, 베이스, 기타 3종의 기호 예시">
             <span data-icon="0-1"></span><span data-icon="1-1"></span><span data-icon="2-1"></span>
             <span data-icon="3-1"></span><span data-icon="4-1"></span><span data-icon="5-1"></span>
@@ -72,7 +72,8 @@
           <figcaption class="capture-key"><span class="key-controls">재생 및 편집 조작을 한 줄로 정리</span><span class="key-theme">악기 테마 선택</span></figcaption>
         </figure>
         <aside class="version-notes">
-          <p>모바일 입력을 더해 휴대폰에서도 같은 악보를 만들 수 있도록 했다. 모바일에서는 악기 조작을 화면 아래에 배치했다.</p>
+          <p>데스크톱용으로 시작해 키보드 조작이 많아지면서 입력 방식이 복잡해졌다. 인스타그램과 공유 링크를 통해 <strong class="cue-underline editorial-emphasis">휴대폰으로 처음 접할 사람</strong>도 고려했다.</p>
+          <p>휴대폰에서도 같은 악보를 만들 수 있게 터치 입력을 더하고, 악기 조작은 화면 아래에 배치했다.</p>
           <div class="theme-samples" aria-label="V2 악기 테마 실제 화면">
             <figure><figcaption>밴드</figcaption><img src="assets/v2-theme-band.jpg" alt="드럼, 신디사이저, 베이스"></figure>
             <figure><figcaption>캐롤</figcaption><img src="assets/v2-theme-carol.jpg" alt="슬레이벨, 글로켄슈필, 튜바"></figure>
@@ -91,18 +92,18 @@
       </header>
       <div class="methods-grid hypothesis-grid">
         <article>
-          <h3>첫 입력과 소리 탐색</h3>
-          <p>기호를 자유롭게 놓을 수 있으면, 사용자가 소리를 스스로 탐색하고 조합해 합주를 들을 것이다.</p>
-          <p class="fine"><b class="copy-label">확인 항목</b><strong class="cue-underline">첫 기호 입력</strong>과 기호를 조합한 뒤 재생했는지</p>
+          <h3><span class="hypothesis-number">가설 1</span>첫 입력과 소리 탐색</h3>
+          <p>기호를 자유롭게 놓을 수 있으면, 사용자가 <span class="cue-underline">소리를 스스로 탐색하고 조합해</span> 합주를 들을 것이다.</p>
+          <p class="fine"><b class="copy-label">확인 항목</b>첫 기호 입력과 기호를 조합한 뒤 재생했는지</p>
         </article>
         <article>
-          <h3>재미와 체험 지속</h3>
-          <p>직접 소리를 조합하는 과정에서 재미를 느끼고, 더 오래 체험할 것이다.</p>
+          <h3><span class="hypothesis-number">가설 2</span>재미와 체험 지속</h3>
+          <p>직접 소리를 조합하는 과정에서 <span class="cue-underline">재미를 느끼고, 더 오래 체험할</span> 것이다.</p>
           <p class="fine"><b class="copy-label">확인 항목</b>설문 재미 점수와 Clarity 활성 시간</p>
         </article>
         <article>
-          <h3>PC 중심의 이용</h3>
-          <p>키보드와 마우스로 편집하도록 기획했으므로, PC에서 처음 체험하는 사람이 더 많을 것이다.</p>
+          <h3><span class="hypothesis-number">가설 3</span>PC 중심의 이용</h3>
+          <p>키보드와 마우스로 편집하도록 기획했으므로, <span class="cue-underline">PC에서 처음 체험하는 사람이 더 많을</span> 것이다.</p>
           <p class="fine"><b class="copy-label">확인 항목</b>처음 사용한 기기와 기기별 불편</p>
         </article>
       </div>
@@ -112,7 +113,7 @@
   <section id="D" class="scene" aria-labelledby="method-title" hidden>
     <div class="scene-body">
       <header class="scene-heading"><p class="eyebrow">공개와 질문</p><h2 id="method-title">어떻게 공개하고 무엇을 물었나</h2></header>
-      <div class="methods-grid channels">
+      <div class="methods-grid channels recruitment-cards">
         <article>
           <h3>초대 유입</h3>
           <p><span class="cue-underline">구글폼으로 설문 진행</span></p>
@@ -125,7 +126,7 @@
         </article>
       </div>
       <div class="survey-questions">
-        <h3>핵심 질문</h3>
+        <h3><span class="cue-underline editorial-emphasis">핵심 질문</span></h3>
         <ol class="questions">
           <li>첫 기호를 놓고 재생했나?</li>
           <li>무엇이 매력적이고 재미있었나?</li>
@@ -142,85 +143,85 @@
         <p class="eyebrow">응답과 행동</p><h2 id="findings-title">화면에는 호감, 첫 입력에서는 망설임</h2>
       </header>
       <div class="findings-grid">
-        <figure class="bars survey-panel">
-          <h3>화면과 연주에 대한 평가</h3>
-          <div class="bar-row"><span>화면 매력</span><b>10/13</b><i class="bar" style="--fill:76.92%;--tone:var(--drum)"></i></div>
-          <div class="bar-row"><span>연주의 재미</span><b>8/13</b><i class="bar" style="--fill:61.54%;--tone:var(--keys)"></i></div>
-          <figcaption><span>P10</span><span>화면 매력 4점</span><span>재미 1점</span></figcaption>
-        </figure>
-        <figure class="bars survey-panel">
-          <h3>첫 입력과 연주의 재미</h3>
-          <div class="bar-row"><span>입력 완료</span><b>7/7</b><i class="bar" style="--fill:100%;--tone:var(--keys)"></i></div>
-          <div class="bar-row"><span>미완료 및 미시도</span><b>1/6</b><i class="bar" style="--fill:16.67%;--tone:var(--keys)"></i></div>
-          <figcaption><span>입력을 못 마친 3명</span><span>시도하지 않은 3명</span></figcaption>
-        </figure>
-        <article class="survey-panel device-result">
-          <h3>처음 사용한 기기</h3>
-          <p class="device-total"><strong>12/13</strong> 모바일로 시작</p>
-          <ul class="copy-list"><li>모바일만 7명</li><li>PC로 전환 5명</li></ul>
-          <p><q>오선지가 작음</q> <span class="participant">P13</span></p>
+        <article class="survey-panel answer-card">
+          <h3>1. 첫 기호를 놓고 재생했나?</h3>
+          <p><strong class="answer-number">7/13</strong> 첫 기호 입력 완료</p>
+          <p>재생 시작 8명. 설문에서 첫 입력을 완료했다고 답한 7명 모두가 재미를 4~5점으로 평가했다.</p>
+        </article>
+        <article class="survey-panel answer-card">
+          <h3>2. 무엇이 매력적이고 재미있었나?</h3>
+          <p><strong class="answer-number">10/13</strong> 화면 매력 4~5점</p>
+          <p>연주의 재미는 8명이 4~5점으로 평가했다.</p>
+          <p class="fine"><q>직관적인 아이콘과 통일성 있는 테마</q></p>
+        </article>
+        <article class="survey-panel answer-card">
+          <h3>3. 어떤 기기로 시작했고 어디가 불편했나?</h3>
+          <p><strong class="answer-number">12/13</strong> 모바일로 시작</p>
+          <p>오선지가 작고 조작 설명이 부족하다는 의견이 있었다.</p>
+          <p class="fine"><q>오선지가 작음</q></p>
         </article>
       </div>
-      <ul class="fine copy-list"><li>구글폼 설문 13건</li><li>막대는 각 항목에 4~5점을 준 응답 비율</li></ul>
+      <p class="fine">구글폼 설문 13건. 첫 입력과 재생은 각각 응답한 인원.</p>
     </div>
   </section>
 
   <section id="F" class="scene" aria-labelledby="decision-title" hidden>
     <div class="scene-body">
       <header class="scene-heading">
-        <p class="eyebrow">나의 판단</p><h2 id="decision-title">첫 박을 찍는 순간부터 다시 설계</h2>
-        <p>기호를 자유롭게 놓으면 소리를 탐색할 거라 예상했다. 첫 입력을 마치지 못했거나 시도하지 않은 사람이 <strong class="cue-weight">13명 중 6명</strong>이라, 소리를 살펴보기 전에 누를 자리부터 보여주기로 했다.</p>
+        <p class="eyebrow">나의 판단과 V3 연주 구조 재설계</p>
+        <h2 id="decision-title">첫 소리를 쉽게, 합주는 끊기지 않게</h2>
       </header>
-      <div class="methods-grid decisions">
-        <article><h3>첫 입력과 모바일</h3><ul class="copy-list"><li>12명이 모바일에서 시작했고 오선지가 작다는 의견도 있었다. 자유 배치에서 <strong>악기별 네 박을 바로 누르는 구조</strong>로 변경.</li></ul></article>
-        <article><h3>그래픽과 합주 유지</h3><ul class="copy-list"><li>13명 중 10명이 화면 매력을 높게 평가. 소리가 쌓일 때 그래픽이 반응하는 경험을 살리고, ‘주파수’와 ‘악기별 타격’ 설명은 무대에서 덜어냄.</li></ul></article>
-        <article><h3>조작 단계 줄이기</h3><ul class="copy-list"><li>악기를 바꿀 때마다 조합 창을 열고 적용해야 했던 흐름을 줄임. <strong>연주 중 같은 리듬을 들으며</strong> 바로 악기 교체.</li></ul></article>
-        <article><h3>재생 지연 추가 확인</h3><ul class="copy-list"><li>P03은 재생이 늦었다고 응답. PC 녹화에서 재생선이 1초 안에 움직인 것까지 확인. 실제 소리 시작 시점과 지연 원인은 미확인.</li></ul></article>
+      <div class="redesign-features">
+        <article>
+          <h3>확인한 반응</h3>
+          <p>기호를 자유롭게 놓으면 소리를 탐색할 거라 예상했다. 설문에서는 <strong class="cue-weight answer-number">13명 중 6명</strong>이 첫 입력을 마치지 못했거나 시도하지 않았다.</p>
+        </article>
+        <article>
+          <h3>나의 판단</h3>
+          <p>모바일에서 누를 자리가 먼저 보여야 했다. 화면에 대한 좋은 반응을 바탕으로 <strong class="cue-underline editorial-emphasis">소리에 반응하는 그래픽과 합주 경험</strong>은 살리기로 했다.</p>
+        </article>
+        <article class="changes">
+          <h3>구체적으로 바꾼 방법</h3>
+          <div class="comparison-columns" aria-hidden="true"><span>변경 전</span><span>변경 후</span></div>
+          <ul class="copy-list change-list">
+            <li><strong>첫 소리 내기</strong>
+              <ul class="copy-list">
+                <li><b class="copy-label">변경 전</b>오선지에서 기호를 놓을 위치를 고른 뒤 재생</li>
+                <li class="comparison-result"><b class="copy-label">변경 후</b>악기별 네 박 중 한 칸을 누르면 바로 소리가 나고, 다음 루프에도 같은 박에 반영</li>
+              </ul>
+            </li>
+            <li><strong>연주 중 악기 바꾸기</strong>
+              <ul class="copy-list">
+                <li><b class="copy-label">변경 전</b>조합 창을 열고 자리를 선택한 뒤 새 악기를 적용</li>
+                <li class="comparison-result"><b class="copy-label">변경 후</b>악기 옆 화살표로 바로 교체하고, 같은 리듬 위에서 음색 비교</li>
+              </ul>
+            </li>
+          </ul>
+        </article>
       </div>
+      <p class="fine">무대의 ‘주파수’와 ‘악기별 타격’ 설명은 덜어냈다. 재생 지연은 PC 녹화에서 재생선 이동까지 확인했고, 실제 소리 시작 시점은 확인이 필요하다.</p>
     </div>
   </section>
 
   <section id="G" class="scene" aria-labelledby="change-title" hidden>
     <div class="scene-body">
-      <header class="scene-heading"><p class="eyebrow">V1 → V2 → V3</p><h2 id="change-title">자유로운 오선지에서 모바일의 네 박으로</h2></header>
-      <div class="version-compare">
-        <figure><img src="assets/v1-edit.jpg" alt="V1 모바일 폭에서 본 오선지"><figcaption><b>V1</b> 오선지에 기호를 자유롭게 배치하고 합주 재생</figcaption></figure>
-        <figure><img src="assets/v2-edit.jpg" alt="V2 모바일 편집 화면"><figcaption><b>V2</b> 오선지를 유지하고 터치 입력, 시작 안내, 테마 추가</figcaption></figure>
-        <figure><img src="assets/v3-edit-current.jpg" alt="V3 모바일 네 박 편집 화면"><figcaption><b>V3(최종)</b> 악기별 네 박을 펼쳐 한 번 누르면 첫 소리</figcaption></figure>
-      </div>
-      <p class="fine">모바일 폭 390px의 실제 편집 화면</p>
-    </div>
-  </section>
-
-  <section id="G-2" class="scene" aria-labelledby="redesign-title" hidden>
-    <div class="scene-body">
-      <header class="scene-heading"><p class="eyebrow">V3 연주 구조 재설계</p><h2 id="redesign-title">첫 소리부터 나만의 합주까지, 조작 부담 줄이기</h2></header>
-      <div class="redesign-layout">
-        <div class="redesign-features">
-          <article><h3>확인한 반응</h3><ul class="copy-list"><li>설문 응답자 <strong>13명 중 6명</strong>이 첫 기호 입력을 마치지 못했거나 시도하지 않음</li></ul></article>
-          <article><h3>나의 판단</h3><ul class="copy-list"><li>첫 소리를 쉽게 내고, 연주 중에도 흐름을 끊지 않고 악기를 바꿀 수 있게 설계</li></ul></article>
-          <article class="changes"><h3>구체적으로 바꾼 방법</h3>
-            <div class="comparison-columns" aria-hidden="true"><span>변경 전</span><span>변경 후</span></div>
-            <ul class="copy-list change-list">
-              <li><strong class="cue-underline">첫 소리 내기</strong>
-                <ul class="copy-list">
-                  <li><b class="copy-label">변경 전</b>오선지에서 기호를 놓을 위치를 고른 뒤 재생</li>
-                  <li class="comparison-result"><b class="copy-label">변경 후</b>악기별 네 박 중 한 칸을 누르면 즉시 소리가 나고, 다음 루프에도 같은 박에 반영</li>
-                </ul>
-              </li>
-              <li><strong class="cue-underline">연주 중 악기 바꾸기</strong>
-                <ul class="copy-list">
-                  <li><b class="copy-label">변경 전</b>조합 창을 열고 자리를 선택한 뒤 새 악기를 적용</li>
-                  <li class="comparison-result"><b class="copy-label">변경 후</b>악기 옆 화살표를 눌러 바로 교체하고, 같은 리듬 위에서 음색을 비교</li>
-                </ul>
-              </li>
-            </ul>
-          </article>
-        </div>
-        <div class="swap-screens">
-          <figure><img src="assets/v3-arrows-desktop.jpg" alt="데스크톱의 무대, 루프와 멜로디 버튼과 네 박 및 악기 교체 화살표"><figcaption>데스크톱</figcaption></figure>
-          <figure><img src="assets/v3-arrows-mobile.jpg" alt="모바일의 악기 교체 화살표와 박자 칸"><figcaption>모바일</figcaption></figure>
-        </div>
+      <header class="scene-heading"><p class="eyebrow">V1 → V2 → V3</p><h2 id="change-title">자유로운 오선지에서 바로 누르는 네 박으로</h2></header>
+      <div class="version-gallery">
+        <article>
+          <h3>V1</h3><p>오선지에 기호를 놓고 합주 재생</p>
+          <figure><img src="assets/v1-desktop-playing.jpg" alt="V1 데스크톱 편집 화면"><figcaption>데스크톱</figcaption></figure>
+          <figure><img src="assets/v1-edit.jpg" alt="V1을 모바일 폭으로 본 오선지"><figcaption>모바일 폭에서 본 모습</figcaption></figure>
+        </article>
+        <article>
+          <h3>V2</h3><p>오선지를 유지하며 터치 입력과 안내 추가</p>
+          <figure><img src="assets/v2-desktop-playing.jpg" alt="V2 데스크톱 편집 화면"><figcaption>데스크톱</figcaption></figure>
+          <figure><img src="assets/v2-edit.jpg" alt="V2 모바일 편집 화면"><figcaption>모바일</figcaption></figure>
+        </article>
+        <article>
+          <h3>V3 최종</h3><p><span class="cue-underline">악기별 네 박에서 한 번 눌러 첫 소리</span></p>
+          <figure><img src="assets/v3-arrows-desktop.jpg" alt="V3 데스크톱 네 박 편집 화면"><figcaption>데스크톱</figcaption></figure>
+          <figure><img src="assets/v3-arrows-mobile.jpg" alt="V3 모바일 네 박 편집 화면"><figcaption>모바일</figcaption></figure>
+        </article>
       </div>
     </div>
   </section>
@@ -234,21 +235,21 @@
       <div class="methods-grid reflection-grid">
         <article>
           <h3>어려웠던 점</h3>
-          <p><span class="cue-underline">연주를 끊지 않으면서 악기를 쉽게 바꿀 수 있게</span> 만드는 일이 어려웠다. 직접 만든 소리가 아니어서 하나씩 겹쳐 들으며 어울리는 조합을 찾는 데도 시간이 걸렸다. 여러 번 고치다 보니 내 귀가 익숙해져서, 어느 버전이 더 나은지 주변 사람들에게 다시 비교해 달라고 부탁했다.</p>
+          <p><strong class="cue-underline editorial-emphasis">연주를 끊지 않으면서 악기를 쉽게 바꿀 수 있게</strong> 만드는 일이 어려웠다. 직접 만든 소리가 아니어서 하나씩 겹쳐 들으며 어울리는 조합을 찾는 데도 시간이 걸렸다. 여러 번 고치다 보니 내 귀가 익숙해져서, 어느 버전이 더 나은지 주변 사람들에게 다시 비교해 달라고 부탁했다.</p>
         </article>
         <article>
           <h3>달라진 점</h3>
-          <p>이 웹을 만들고 나서 작업을 점검하는 순서가 달라졌다. 앞으로는 <span class="cue-underline">처음 쓰는 사람이 도움 없이 첫 행동을 할 수 있는지</span>부터 일찍 살펴보려 한다. 내가 익숙해진 화면일수록 다른 사람이 어디서 망설이는지 먼저 보고 수정할 순서를 정하려 한다.</p></article>
+          <p>이 웹을 만들고 나서 작업을 점검하는 순서가 달라졌다. 앞으로는 <strong class="cue-underline editorial-emphasis">처음 쓰는 사람이 도움 없이 첫 행동을 할 수 있는지</strong>부터 일찍 살펴보려 한다. 내가 익숙해진 화면일수록 다른 사람이 어디서 망설이는지 먼저 보고 수정할 순서를 정하려 한다.</p></article>
         <article>
           <h3>아쉬웠던 점</h3>
-          <p>V3를 다시 보여줬을 때 조작이 간단해졌다는 의견을 들었다. 다만 <span class="cue-underline">처음 쓰는 모바일 사용자에게 같은 과제를 줘서</span> 이전 버전과 비교해 보지는 못했다. 다음에는 아무 설명 없이 시작했을 때 어디에서 망설이는지 직접 보고 싶다.</p></article>
+          <p>V3를 다시 보여줬을 때 조작이 간단해졌다는 의견을 들었다. 다만 <strong class="cue-underline editorial-emphasis">처음 쓰는 모바일 사용자에게 같은 과제를 줘서</strong> 이전 버전과 비교해 보지는 못했다. 다음에는 아무 설명 없이 시작했을 때 어디에서 망설이는지 직접 보고 싶다.</p></article>
       </div>
       <aside class="reflection-tools" aria-labelledby="reflection-tools-title">
         <h3 id="reflection-tools-title">AI 활용과 직접 결정</h3>
         <dl class="credits">
-          <div><dt>Claude Code <span>(Anthropic)</span></dt><dd>초기 연주 웹 시안을 하나로 통합하고, 이어서 수정할 수 있도록 기존 코드의 동작을 점검하고 수정했다.</dd></div>
-          <div><dt>Codex <span>(OpenAI)</span></dt><dd>악기 교체 방식의 시안을 비교하고, 선택한 조작을 데스크톱과 모바일에 구현했다. 설문 답변과 방문 기록에서 확인할 행동을 정리하는 데도 사용했다.</dd></div>
-          <div><dt>내가 내린 결정</dt><dd>설문 13건을 직접 다시 읽고 첫 입력을 우선하기로 했다. 합주가 이어지는 화살표 교체 방식을 골랐고, 악기 기호의 형태와 색을 직접 다듬었다.</dd></div>
+          <div><dt>Claude Code <span>(Anthropic)</span></dt><dd><ul class="copy-list"><li>초기 연주 웹 시안 통합</li><li>기존 코드 동작 점검과 수정</li></ul></dd></div>
+          <div><dt>Codex <span>(OpenAI)</span></dt><dd><ul class="copy-list"><li>악기 교체 시안 비교</li><li>선택한 조작을 데스크톱과 모바일에 구현</li><li>설문 응답과 방문 기록 대조 보조</li></ul></dd></div>
+          <div><dt>내가 내린 결정</dt><dd><ul class="copy-list"><li>설문 13건을 다시 읽고 첫 입력을 우선</li><li>합주를 유지하는 화살표 교체 방식 선택</li><li>악기 기호의 형태와 색을 직접 수정</li></ul></dd></div>
         </dl>
       </aside>
     </div>
@@ -273,6 +274,6 @@
   <button id="next-step" type="button" aria-label="다음 장면">다음 →</button>
 </nav>
 <script src="assets/icons.js"></script>
-<script src="presentation.js?v=redesign-deck-1"></script>
+<script src="presentation.js?v=story-and-evidence-1"></script>
 </body>
 </html>

@@ -428,7 +428,7 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 }
 #deck .ring{padding:0}
 #deck .ring::after{display:none}
-#deck :is(p,.copy-list,.reflection-points) :is(strong,b):not(.copy-label,.reflection-point-title){
+#deck :is(p,.copy-list,.reflection-points) :is(strong,b):not(.copy-label,.reflection-point-title,.editorial-emphasis,.answer-number){
   font-size:inherit;font-weight:inherit;color:inherit;
 }
 #deck :is(.copy-list,.reflection-points) li::marker{color:var(--muted)}
@@ -604,4 +604,34 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 }
 @media(min-width:761px){
   #deck #G-2 .change-list>li>.cue-underline{justify-self:start}
+}
+
+#deck .scene-body .editorial-emphasis{font-weight:700}
+#deck .hypothesis-number{display:block;color:var(--accent);font-size:var(--caption-size);margin-bottom:6px}
+#deck #D .recruitment-cards article{
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:clamp(12px,1.6vw,22px);
+}
+#deck .answer-card{display:grid;align-content:start;gap:10px}
+#deck .scene-body .answer-number{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+#deck .answer-card h3{line-height:1.35}
+#deck #F .redesign-features .comparison-columns{border:0}
+#deck #F .redesign-features .comparison-result{color:var(--ink)}
+#deck #F .redesign-features{margin-bottom:4px}
+.version-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,32px)}
+.version-gallery article{min-width:0;display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:8px}
+.version-gallery figure{display:grid;gap:5px;align-content:end}
+.version-gallery img{width:100%;height:clamp(78px,21vh,176px);object-fit:contain;object-position:left bottom}
+.version-gallery figure:last-child img{height:clamp(104px,23vh,210px)}
+#deck #H .reflection-tools .copy-list{font-size:inherit;gap:3px}
+@media(min-width:761px){
+  #deck #F .change-list>li{grid-template-columns:minmax(120px,.62fr) repeat(2,minmax(0,1fr));align-items:baseline}
+  #deck #F .comparison-columns{grid-template-columns:minmax(120px,.62fr) repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .version-gallery{gap:9px}
+  .version-gallery img{height:clamp(42px,12vh,100px)}
+  .version-gallery figure:last-child img{height:clamp(92px,22vh,148px)}
+  #deck #H .reflection-tools .credits>div{display:grid;gap:2px}
+  #deck #H .reflection-tools dd{margin-inline-start:0}
 }

@@ -79,7 +79,7 @@ function chapterState(id) {
   chapters.forEach(link => link.setAttribute("aria-current", String(link.hash === chapter)));
 }
 function indexFromHash(hash) {
-  const sceneHash = {"#C":"#B", "#D-2":"#D", "#D-3":"#D", "#E-2":"#E", "#E-3":"#E", "#F-2":"#F", "#H-2":"#H"}[hash] ?? hash;
+  const sceneHash = {"#C":"#B", "#D-2":"#D", "#D-3":"#D", "#E-2":"#E", "#E-3":"#E", "#F-2":"#F", "#G-2":"#F", "#H-2":"#H"}[hash] ?? hash;
   return scenes.findIndex(scene => "#" + scene.id === sceneHash);
 }
 document.addEventListener("click", e => {
