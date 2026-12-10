@@ -491,9 +491,10 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 #deck figcaption b{font-size:inherit}
 #deck .reflection-points{padding-inline-start:1.2em}
 #deck :is(.opening,.closing){padding-bottom:clamp(42px,7vh,72px)}
+#deck{--credit-size:clamp(11px,1vw,13px)}
 #deck .scene-credit{
   position:absolute;inset:auto 0 clamp(15px,3vh,30px);
-  text-align:center;color:#a7a3aa;font-size:clamp(11px,1vw,13px);line-height:1.35;font-weight:400;
+  text-align:center;color:#a7a3aa;font-size:var(--credit-size);line-height:1.35;font-weight:400;
 }
 .comparison-columns{display:none}
 @media(min-width:761px){
@@ -520,4 +521,21 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 }
 @media(max-width:760px){
   #deck{--text-size:15px;--caption-size:13px;--subheading-size:17px}
+}
+
+/* The credit size is the base of the desktop type scale. */
+@media(min-width:761px){
+  #deck{
+    --caption-size:calc(var(--credit-size)*1.25);
+    --text-size:calc(var(--credit-size)*1.45);
+    --subheading-size:calc(var(--credit-size)*1.75);
+    --scene-title-size:calc(var(--credit-size)*3);
+  }
+  #deck .scene:not(.opening,.closing){
+    align-items:center;padding-block:var(--scene-inset);
+  }
+  #deck .scene:not(.opening,.closing) .scene-body{transform-origin:center}
+  #deck :is(.opening,.closing){padding-block:clamp(35px,5vh,56px)}
+  #deck .scene-heading h2{font-size:var(--scene-title-size)}
+  #deck .scene-body h3{font-size:var(--subheading-size)}
 }
