@@ -81,10 +81,10 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
 .decision-icon img{width:1em;height:1em;object-fit:contain}
 .ring{position:relative;display:inline-block;padding:0 .13em;white-space:nowrap}
 .ring::after{content:"";position:absolute;inset:-.12em -.09em;border:2px solid var(--accent);border-radius:47% 53% 48% 52%;rotate:-6deg;opacity:0}
-.ring[data-active]::after{opacity:1;animation:circle-in .43s .23s ease-out both}
+.scene:not([hidden]) .ring::after{opacity:1;animation:circle-in .43s .23s ease-out both}
 @keyframes circle-in{from{opacity:0;scale:1.22}to{opacity:1;scale:1}}
 .underline{background:linear-gradient(var(--accent),var(--accent)) left bottom/0 2px no-repeat;padding-bottom:.1em}
-.underline[data-active]{background-size:100% 2px;animation:under-in .6s .2s both}
+.scene:not([hidden]) .underline{background-size:100% 2px;animation:under-in .6s .2s both}
 @keyframes under-in{from{background-size:0 2px}to{background-size:100% 2px}}
 .scene:not([hidden]) .scene-heading{animation:scene-in .25s ease-out both}
 @keyframes scene-in{from{opacity:.48;translate:0 6px}to{opacity:1;translate:0 0}}
@@ -117,7 +117,7 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
 .swap-screens{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(10px,2vw,25px);align-items:end}
 .swap-screens img{width:100%;height:clamp(110px,34vh,340px);object-fit:contain;object-position:center bottom}
 .hand-underline{padding-bottom:.28em;background:url("assets/pencil-line.svg") left bottom/0 .29em no-repeat}
-.hand-underline[data-active]{background-size:100% .29em;animation:draw-line .6s .2s both}
+.scene:not([hidden]) .hand-underline{background-size:100% .29em;animation:draw-line .6s .2s both}
 @keyframes draw-line{from{background-size:0 .29em}to{background-size:100% .29em}}
 .credits{display:grid;gap:.5em}
 .credits dt{font-weight:650;color:var(--ink)}
@@ -149,10 +149,6 @@ h3{font-size:clamp(17px,1.85vw,26px);line-height:1.22;letter-spacing:-.027em;fon
 .closing-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
 .closing-actions .button:not(.primary):hover{border-color:var(--ink)}
 
-.decisions article{transition:border-color .25s}
-.decisions[data-active] article:nth-child(1){border-color:var(--accent)}
-.decisions[data-active] article:nth-child(2){border-color:var(--bass)}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:760px){
   :root{--head:51px;--foot:53px}
   .scene-body{gap:12px}
