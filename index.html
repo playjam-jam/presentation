@@ -3,428 +3,266 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PLAY JAM — How it evolved</title>
-<meta name="description" content="PLAY JAM이 실제 사용자 반응을 거쳐 V1에서 V3로 바뀐 과정">
+<title>PLAY JAM · 최종 발표</title>
+<meta name="description" content="PLAY JAM의 출발점, 사용자 반응과 디자인 결정, V3 결과">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="style.css?v=iteration-1">
+<link rel="stylesheet" href="style.css?v=review-deck-1">
 </head>
 <body>
-<!--
-  편집 안내
-  · 문장: 이 파일에서 각 장(A~H)의 문장을 직접 고친다.
-  · 색·글꼴·간격: style.css 맨 위 :root 한 곳에서 고친다.
-  · 수치: presentation.js 맨 위 SURVEY 객체와 이 파일의 숫자를 함께 고친다.
-  · 이미지·영상: assets/ 안의 같은 이름 파일을 교체한다.
--->
-<a class="skip" href="#A">본문으로</a>
-
-<header id="index" aria-label="목차">
-  <a class="mark" href="#A">PLAY JAM</a>
-  <button id="index-toggle" type="button" aria-expanded="false" aria-controls="index-list">목차</button>
-  <nav id="index-list">
-    <a href="#A"><i>A</i>작품과 시연</a>
-    <a href="#B"><i>B</i>출발점</a>
-    <a href="#C"><i>C</i>V1 · V2와 가설</a>
-    <a href="#D"><i>D</i>공개와 질문</a>
-    <a href="#E"><i>E</i>응답과 행동</a>
-    <a href="#F"><i>F</i>나의 판단</a>
-    <a href="#G"><i>G</i>V1 → V3</a>
-    <a href="#H"><i>H</i>소감</a>
+<header class="topbar">
+  <a class="brand" href="#A"><img src="assets/playjam-mark.png" width="24" height="24" alt=""><span>PLAY JAM</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="chapters"><span aria-hidden="true">☰</span> 목차</button>
+  <nav id="chapters" aria-label="목차">
+    <a href="#A">시연</a><a href="#B">출발점</a><a href="#C">V1 · V2</a><a href="#D">공개와 질문</a>
+    <a href="#E">응답과 행동</a><a href="#F">판단</a><a href="#G">버전 변화</a><a href="#H">결말</a>
   </nav>
-  <div id="progress" aria-hidden="true"><span></span></div>
 </header>
 
-<main>
-
-<!-- A. 작품 소개와 실제 시연 -->
-<section id="A" class="chapter opening" aria-labelledby="a-title">
-  <div class="opening-head grid" data-step>
-    <div class="opening-lockup">
-      <h1 id="a-title" class="wordmark">PLAY JAM</h1>
-      <p class="opening-question">어떤 소리가 날까?</p>
+<main id="deck" aria-label="PLAY JAM 발표 장면">
+  <section id="A" class="scene opening" aria-labelledby="opening-title">
+    <div class="scene-body">
+      <p class="eyebrow">디지털디자인 기말발표 · 양서영</p>
+      <h1 id="opening-title" class="wordmark">PLAY JAM</h1>
+      <p class="opening-line">네 박에 소리를 더하면 그래픽이 반응한다.</p>
+      <div id="opening-staff" class="staff" aria-hidden="true"></div>
+      <a class="button primary" href="#A-2">시연 시작 <span aria-hidden="true">→</span></a>
     </div>
-    <p class="opening-desc">네 박에 소리를 더하면, 그래픽이 연주에 반응한다.</p>
-  </div>
-  <div class="opening-staff" id="opening-staff" aria-hidden="true"></div>
-  <div class="opening-cue grid">
-    <a class="button primary" id="opening-play" href="#stage">시연 시작 <span aria-hidden="true">↓</span></a>
-    <p><kbd>Enter</kbd> 또는 <kbd>Space</kbd>로 다음 장면</p>
-  </div>
-
-  <div id="stage" class="stage grid" data-step data-action="demo" tabindex="-1" aria-labelledby="demo-title">
-    <div class="stage-side">
-      <p class="label">V3 · 연주 시연</p>
-      <h2 id="demo-title" class="stage-flow">같은 네 박에 소리 쌓기</h2>
-      <ol class="demo-layers" aria-label="영상 속 악기 추가 순서">
-        <li data-time="0.60" data-layer="drums">드럼</li>
-        <li data-time="3.71" data-layer="keys">건반</li>
-        <li data-time="7.19" data-layer="bass">베이스</li>
-      </ol>
-      <a class="button demo-live-link" href="https://playjam-jam.github.io/preview/?rev=415e661" target="_blank" rel="noopener">직접 연주하기 ↗</a>
-    </div>
-    <figure class="demo-figure">
-      <video id="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="assets/v3-layer-poster.jpg">
-        <source src="assets/v3-layer-demo.mp4" type="video/mp4">
-      </video>
-      <figcaption>최종 V3 데스크톱 화면 녹화 · 기본 비트를 끄고 악기를 하나씩 추가</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- B. 출발점과 초기 그래픽 -->
-<section id="B" class="chapter origin" aria-labelledby="b-title">
-  <div class="grid chapter-head" data-step>
-    <p class="index-label"><i>B</i>출발점</p>
-    <h2 id="b-title">일렉기타와 합주 경험에서 시작</h2>
-  </div>
-  <div class="grid origin-body">
-    <p class="lead">연주가 익숙하지 않아도 소리와 그래픽을 조합할 수 있도록.</p>
-    <ol class="origin-flow" aria-label="초기 그래픽 제작 흐름">
-      <li>전자적인 인상</li>
-      <li>뾰족하고 단단한 조형</li>
-      <li>네온 컬러</li>
-      <li>그래픽 기호</li>
-    </ol>
-  </div>
-  <figure class="glyph-sheet" data-step>
-    <div id="glyph-grid" class="glyph-grid" role="img" aria-label="악기 6종의 그래픽 기호 36개. 악기마다 기본 원 1개와 그래픽 5개"></div>
-    <figcaption class="grid">
-      <span>V1 코드의 원본 기호 · 악기 6종 × (기본 원 1 + 그래픽 5) = 36개</span>
-      <span>중간고사에서 발표한 초기 기호 20개 · 벡터 초안의 형태와 색을 직접 다듬어 제작</span>
-    </figcaption>
-  </figure>
-</section>
-
-<!-- C. V1·V2의 시도와 검증 가설 -->
-<section id="C" class="chapter versions" aria-labelledby="c-title">
-  <div class="grid chapter-head" data-step>
-    <p class="index-label"><i>C</i>V1 · V2</p>
-    <h2 id="c-title">PC의 오선지를 모바일까지</h2>
-  </div>
-  <div class="grid version-row">
-    <article class="version" data-step>
-      <h3><b>V1</b> 그래픽 악보로 합주하기</h3>
-      <p>오선지에 기호를 놓고 합주를 재생하는 PC 중심 구조</p>
-      <div class="phones">
-        <figure><img src="assets/v1-start.jpg" width="390" height="665" alt="V1 시작 화면" loading="lazy"><figcaption>시작</figcaption></figure>
-        <figure><img src="assets/v1-edit.jpg" width="390" height="665" alt="V1 편집 화면. 오선지 위 ASDF 키, 하단에 악기 6종과 기호 높이 선택" loading="lazy"><figcaption>편집</figcaption></figure>
-      </div>
-    </article>
-    <article class="version" data-step>
-      <h3><b>V2</b> 기존 오선지 경험을 모바일까지 확장</h3>
-      <p>기존 오선지에 모바일 입력을 추가하고 시작 안내와 테마를 실험</p>
-      <div class="phones">
-        <figure><img src="assets/v2-start.jpg" width="390" height="665" alt="V2 시작 화면. START와 TUTORIAL 버튼" loading="lazy"><figcaption>시작</figcaption></figure>
-        <figure><img src="assets/v2-edit.jpg" width="390" height="665" alt="V2 편집 화면. 같은 오선지 아래 악기 선택과 자유 연주·건반 연주" loading="lazy"><figcaption>편집</figcaption></figure>
-      </div>
-    </article>
-  </div>
-  <p class="caption grid"><span></span><span>모바일 폭 390px 실제 화면 캡처</span></p>
-  <blockquote class="hypothesis grid" data-step>
-    <p class="index-label">검증 가설</p>
-    <p>PC에서 기호를 자유롭게 배치하면, 사용자가 소리를 스스로 찾아 조합할 수 있을까?</p>
-  </blockquote>
-</section>
-
-<!-- D. 실제 사용자에게 공개하고 질문하기 -->
-<section id="D" class="chapter method" aria-labelledby="d-title">
-  <div class="grid chapter-head" data-step>
-    <p class="index-label"><i>D</i>공개와 질문</p>
-    <h2 id="d-title">누가 어떻게 연주를 시작했을까?</h2>
-  </div>
-  <div class="grid method-body">
-    <div class="method-text">
-      <dl class="reach" data-step>
-        <div><dt>11월 20일 직접 초대</dt><dd>8<small>명</small></dd></div>
-        <div><dt>설문 응답 · 11월 22~26일</dt><dd>13<small>건</small></dd></div>
-        <div><dt>공개 경로</dt><dd class="reach-word">인스타그램<br>공개 링크</dd></div>
-      </dl>
-      <p class="note">초대받은 지인에게 주변 전달도 요청했다.</p>
-      <ol class="questions" data-step>
-        <li>무엇이 매력적인가?</li>
-        <li>실제로 재미있는가?</li>
-        <li>첫 연주를 시작할 수 있는가?</li>
-        <li>어떤 환경에서 이용하는가?</li>
-      </ol>
-      <ul class="methods" aria-label="조사 방법">
-        <li><b>객관식</b>응답 분포</li>
-        <li><b>주관식</b>이유와 경험</li>
-        <li><b>Clarity</b>행동 기록</li>
-      </ul>
-    </div>
-    <figure class="reel">
-      <video id="reel" src="assets/reel.mp4" controls playsinline preload="metadata" muted></video>
-      <figcaption>인스타그램 릴스용 편집 영상 · 사이트의 기호와 악보 화면으로 구성</figcaption>
-    </figure>
-  </div>
-
-  <div class="tabs grid" data-step>
-    <div class="tablist" role="tablist" aria-label="조사 자료">
-      <button role="tab" id="tab-survey" aria-controls="panel-survey" aria-selected="true">SURVEY</button>
-      <button role="tab" id="tab-clarity" aria-controls="panel-clarity" aria-selected="false" tabindex="-1">CLARITY</button>
-    </div>
-    <div id="panel-survey" role="tabpanel" aria-labelledby="tab-survey" class="tabpanel">
-      <table>
-        <caption>설문 13건 · 반응분석표 항목을 목적별로 묶은 요약</caption>
-        <thead><tr><th scope="col">확인 목적</th><th scope="col">분석표 항목</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">시각적 매력</th><td>화면 매력 1~5점 · 마음에 든 점 · 기억에 남는 장면</td></tr>
-          <tr><th scope="row">재미</th><td>재미 1~5점 · 기억에 남는 경험 · 재방문 의향</td></tr>
-          <tr><th scope="row">첫 조작</th><td>첫 기호 입력 결과 · 걸린 시간 · 도움말 열람 · 불편했던 순간</td></tr>
-          <tr><th scope="row">연주 경험</th><td>재생 시작 여부 · 첫 재생 때 기호 수 · 감상 여부</td></tr>
-          <tr><th scope="row">이용 환경</th><td>체험 기기 · 입력 방식 · 사용 시간</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div id="panel-clarity" role="tabpanel" aria-labelledby="tab-clarity" class="tabpanel" hidden>
-      <table class="numbers">
-        <caption>Clarity 조사 기간 11/06–12/03 (KST) · 마감 집계</caption>
-        <tbody>
-          <tr><th scope="row">전체 세션 / 고유 사용자</th><td>185 / 111</td></tr>
-          <tr><th scope="row">초대 링크</th><td>21세션 · 10명</td></tr>
-          <tr><th scope="row">인스타그램 진입 링크</th><td>9세션 · 8명</td></tr>
-          <tr><th scope="row">기기 카드</th><td>PC 153 · 모바일 28세션 (카드 합계 181)</td></tr>
-        </tbody>
-      </table>
-      <p class="note">Clarity 링크별 집계 · 단위는 세션과 고유 사용자</p>
-    </div>
-  </div>
-</section>
-
-<!-- E. 질문 → 실제 응답·행동 → 해석 -->
-<section id="E" class="chapter analysis" aria-labelledby="e-title">
-  <div class="grid chapter-head">
-    <p class="index-label"><i>E</i>응답과 행동</p>
-    <h2 id="e-title">화면 매력, 첫 입력, 체험 기기</h2>
-  </div>
-  <div class="scrolly grid">
-    <figure class="scrolly-figure" id="figure" data-state="appeal">
-      <figcaption id="figure-caption">설문 13건 · 1명 = 1칸</figcaption>
-      <div class="plot" id="plot">
-        <div class="plot-row" data-row="appeal"><span class="plot-label">화면 매력<small>4~5점</small></span><b class="plot-count">10<small> / 13</small></b></div>
-        <div class="plot-row" data-row="fun"><span class="plot-label">재미<small>4~5점</small></span><b class="plot-count">8<small> / 13</small></b></div>
-        <div class="plot-groups" id="plot-groups"></div>
-        <div class="plot-cells" id="plot-cells" aria-hidden="true"></div>
-        <div class="timeline" id="timeline" aria-label="P05 관찰 기록 타임라인">
-          <div class="tl-axis"><span style="--t:0">00:00</span><span style="--t:60">01:00</span><span style="--t:120">02:00</span></div>
-          <div class="tl-track">
-            <i class="tl-point" style="--t:18"><b>00:18</b>첫 글자 입력 안내</i>
-            <i class="tl-idle" style="--a:50;--b:114"><b>00:50–01:54</b>입력 없는 비활성 구간</i>
-            <i class="tl-point late" style="--t:114"><b>이후</b>시작 화면 재진입</i>
-          </div>
-        </div>
-        <figure class="device-shot"><img src="assets/v2-edit.jpg" width="390" height="665" alt="V2 모바일 편집 화면의 오선지" loading="lazy"><figcaption>V2 모바일 편집 화면</figcaption></figure>
-      </div>
-      <p class="plot-legend" id="plot-legend"></p>
-    </figure>
-
-    <div class="scrolly-steps">
-      <!-- E-1 -->
-      <article class="step" data-step data-state="appeal">
-        <p class="step-kind">화면 매력</p>
-        <h3>화면은 매력적이었을까?</h3>
-        <p class="step-q">객관식 · 화면 매력 1~5점</p>
-        <p>13명 중 <strong>10명</strong>이 4~5점.</p>
-        <p class="dist">1점 0 · 2점 0 · 3점 3 · 4점 6 · 5점 4</p>
-        <ul class="quotes">
-          <li><q>직관적인 아이콘과 통일성있는 테마</q><cite>P01 · 설문 주관식</cite></li>
-          <li><q>귀여운 아이콘들</q><cite>P02 · 설문 주관식</cite></li>
-        </ul>
-      </article>
-      <article class="step" data-step data-state="fun">
-        <p class="step-kind">재미</p>
-        <h3>화면 매력 점수와 재미 점수의 차이</h3>
-        <p>재미 4~5점 <strong>8/13명</strong><br>화면 매력 4점 · 재미 1점 <small>P10</small></p>
-        <p class="dist">1점 2 · 2점 0 · 3점 3 · 4점 5 · 5점 3</p>
-        <ul class="quotes">
-          <li><q>단조로운 화면에 화려한 임팩트들이 오히려 조화를 이룬 느낌이었습니다</q><cite>P05 · 설문 주관식</cite></li>
-          <li class="oral">귀여운 인상 · 그래픽의 높은 통일성<cite>구두 피드백 요약</cite></li>
-        </ul>
-        <p class="takeaway">그래픽의 정체성은 유지</p>
-      </article>
-
-      <!-- E-2 -->
-      <article class="step" data-step data-state="input">
-        <p class="step-kind">E-2 · 첫 입력</p>
-        <h3>첫 기호를 놓은 사람은 7명</h3>
-        <p class="step-q">객관식 · 첫 기호 입력 결과 (자기보고)</p>
-        <p>완료 <strong>7</strong> · 시도 후 미완료 <strong>3</strong> · 미시도 <strong>3</strong></p>
-      </article>
-      <article class="step" data-step data-state="input-fun">
-        <p class="step-kind">E-2 · 첫 입력과 재미</p>
-        <h3>입력을 마친 7명은 모두 재미 4~5점</h3>
-        <p>재미 4~5점 · 입력 완료 <strong>7/7</strong> · 미완료·미시도 <strong>1/6</strong></p>
-        <p class="note">응답상의 연관성 · 도움말을 연 6명은 모두 입력 완료를 보고</p>
-        <ul class="quotes">
-          <li><q>설명이 부족한 느낌</q><cite>P05 · 설문 주관식</cite></li>
-          <li><q>난잡해요</q><cite>P09 · 설문 주관식</cite></li>
-          <li class="oral">조작이 복잡함 · 전문 음악 프로그램 같은 진입장벽<cite>구두 피드백 요약</cite></li>
-        </ul>
-      </article>
-      <article class="step" data-step data-state="p05">
-        <p class="step-kind">E-2 · 행동 기록</p>
-        <h3>안내 이후, 1분 넘게 멈춘 화면</h3>
-        <p>11/24 19:40 · P05 설문과 대조한 모바일 튜토리얼 기록</p>
-        <p class="note">출처 Clarity · 멈춘 이유 미확인</p>
-        <p class="takeaway">조작 과정이 새로운 진입장벽이 될 수 있었다.</p>
-      </article>
-
-      <!-- E-3 -->
-      <article class="step" data-step data-state="device">
-        <p class="step-kind">E-3 · 체험 기기</p>
-        <h3>13명 중 12명이 모바일에서 시작</h3>
-        <p><strong>12/13명</strong>이 모바일에서 체험 시작 · 모바일 7 · 모바일→PC 5 · PC 1</p>
-        <ul class="quotes">
-          <li><q>오선지가 작음</q><cite>P13 · 설문 주관식</cite></li>
-        </ul>
-        <p class="note">Clarity 전체 방문 기기 카드 · PC 153세션, 모바일 28세션</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- F. 근거를 보고 내린 나의 디자인 판단 -->
-<section id="F" class="chapter decide" aria-labelledby="f-title">
-  <div class="grid chapter-head" data-step>
-    <p class="index-label"><i>F</i>나의 판단</p>
-    <h2 id="f-title">첫 박까지의 과정을 다시 설계</h2>
-  </div>
-  <div class="grid priority-review" data-step>
-    <p class="label">우선순위가 바뀐 이유</p>
-    <div>
-      <h3>재생 안내보다 첫 입력이 먼저였다.</h3>
-      <p>처음 옮겨 적은 응답 3건에서는 첫 입력이 어렵지 않아 보였다. 13건을 다시 보니 <strong>6명</strong>은 첫 기호를 놓지 못했거나 시도하지 않았다.</p>
-      <p class="note">출처 · 11/27 반응 분석 기록, 설문 13건</p>
-    </div>
-  </div>
-  <div class="grid">
-    <ol class="decisions">
-      <li data-step data-verb="keep">
-        <b>유지</b>
-        <h3>그래픽 · 연주 · 감상</h3>
-        <p class="why">화면 매력 4~5점 10/13 · 그래픽에 대한 긍정 반응</p>
-        <p class="me">그래픽과 색을 살리고, 소리를 조합해 듣는 경험을 유지했다.</p>
-      </li>
-      <li data-step data-verb="fix">
-        <b>수정</b>
-        <h3>첫 입력과 모바일 가독성</h3>
-        <p class="why">첫 입력 미완료·미시도 6명 · “설명이 부족한 느낌” · 모바일 시작 12/13 · “오선지가 작음”</p>
-        <p class="me">가로형 화면을 검토한 뒤, 모바일에서 네 박을 바로 누르는 구조를 선택했다.</p>
-      </li>
-      <li data-step data-verb="check">
-        <b>추가 확인</b>
-        <h3>재생 상태와 실제 소리 출력</h3>
-        <p class="why">재생 지연을 보고한 P03 · 같은 체험 코드의 PC 녹화에서 재생선은 1초 안에 움직였다</p>
-        <p class="me">재생 표시를 유지했다. 지연 원인과 실제 소리 출력은 확인 과제로 남겼다.</p>
-      </li>
-      <li data-step data-verb="cut">
-        <b>삭제</b>
-        <h3>연주에 필요 없는 화면 요소</h3>
-        <p class="why">제작 중 AI가 의도와 다른 요소를 추가</p>
-        <p class="me">연주 흐름에 필요 없는 기능과 화면 요소를 덜어냈다.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- G. V1 → V2 → V3 -->
-<section id="G" class="chapter evolve" aria-labelledby="g-title">
-  <div class="grid chapter-head" data-step>
-    <p class="index-label"><i>G</i>V1 → V2 → V3</p>
-    <h2 id="g-title">자유로운 오선지에서, 모바일의 네 박으로</h2>
-  </div>
-  <div class="evolution" data-step>
-    <figure class="ev ev-1"><img src="assets/v1-edit.jpg" width="390" height="665" alt="V1 편집 화면" loading="lazy">
-      <figcaption><b>V1</b> PC 중심의 자유로운 오선지<span>기호 높이를 골라 오선지에 배치</span></figcaption></figure>
-    <span class="ev-arrow" aria-hidden="true">→</span>
-    <figure class="ev ev-2"><img src="assets/v2-edit.jpg" width="390" height="665" alt="V2 편집 화면" loading="lazy">
-      <figcaption><b>V2</b> 기존 구조를 모바일에 적용<span>같은 오선지 · 악기 선택과 연주 방식 추가</span></figcaption></figure>
-    <span class="ev-arrow" aria-hidden="true">→</span>
-    <figure class="ev ev-3"><img src="assets/v3-edit.jpg" width="390" height="844" alt="V3 편집 화면. 위에 구체와 오선지, 아래에 악기 버튼과 1–4박" loading="lazy">
-      <figcaption><b>V3</b> 모바일을 먼저 고려한 네 박 연주<span>위에서 보고, 아래에서 누른다 · 악기 조합 · 1–4박</span></figcaption></figure>
-  </div>
-  <p class="caption grid"><span></span><span>모바일 폭 390px에서 각 버전을 실행한 화면 · V3는 최종본 연주 중 캡처</span></p>
-  <div class="grid evolve-close">
-    <section class="iteration-example" data-step aria-labelledby="iteration-title">
-      <p class="label">버전업의 작은 사례</p>
-      <h3 id="iteration-title">악기 하나를 바꾸는 길을 줄였다.</h3>
-      <dl class="process-pair">
-        <div><dt>이전</dt><dd>악기 조합 편집을 열고, 바꿀 자리를 고른 뒤 조합 적용</dd></div>
-        <div><dt>최종</dt><dd>연주 화면에서 악기 이름을 누르고, 소리를 비교한 뒤 창 닫기</dd></div>
-      </dl>
-      <p class="note">같은 리듬으로 미리듣기·교체·되돌리기를 데스크톱과 모바일에서 확인.</p>
-    </section>
-    <aside class="followup" data-step aria-labelledby="followup-title">
-      <p class="label" id="followup-title">V3를 다시 보여준 뒤</p>
-      <p class="followup-text">조작이 간단해졌다는 의견</p>
-      <p class="note">가족, 가까운 친구, 이전 설문 참여자의 정성 의견 요약. 같은 과제로 측정한 전후 비교는 아직 없다.</p>
-      <a class="button" href="#stage">V3 시연 다시 보기</a>
-      <a class="button" href="assets/v3-desktop.jpg" target="_blank" rel="noopener">V3 데스크톱 화면 ↗</a>
-    </aside>
-  </div>
-  <section class="grid channel-review" data-step aria-labelledby="channel-title">
-    <div class="channel-heading">
-      <p class="label">다시 공개한다면</p>
-      <h3 id="channel-title">같은 체험, 다른 발견 경로</h3>
-      <p class="note">두 경로에서 같은 행동을 본다. 첫 기호 입력과 재생.</p>
-    </div>
-    <div class="channel-column">
-      <h4>초대 유입</h4>
-      <dl>
-        <div><dt>관찰</dt><dd>직접 초대와 주변 공유로 설문 13건을 받았다. 첫 입력을 마친 7명은 모두 재미를 4~5점으로 답했다.</dd></div>
-        <div><dt>후속 검증안</dt><dd>이전 첫 입력에서 멈춘 사람과 모바일로 처음 접속하는 비전공자에게 설명 없이 한 박을 찍고 재생해 달라고 한다.</dd></div>
-      </dl>
-    </div>
-    <div class="channel-column">
-      <h4>자연 유입</h4>
-      <dl>
-        <div><dt>관찰</dt><dd>인스타그램 앱 경유 기록 3건 중 2건은 1~11초에 끝났다. 2분 19초짜리 기록 한 건에서는 기호를 네 줄 가까이 놓았다.</dd></div>
-        <div><dt>후속 검증안</dt><dd>전시에서 짧은 합주 영상 옆에 체험 QR을 둔다. QR 경로를 따로 표시해 인스타그램 경로와 첫 입력·재생을 비교한다.</dd></div>
-      </dl>
-    </div>
-    <p class="note channel-source">출처 · 11/22–26 설문, 11/27 Clarity 중간 관찰 기록. 후속 검증안은 아직 실행 전.</p>
   </section>
-</section>
 
-<!-- H. 최종 판단과 제작 소감 -->
-<section id="H" class="chapter finale" aria-labelledby="h-title">
-  <div class="finale-head grid" data-step>
-    <p class="index-label"><i>H</i>소감</p>
-    <h2 id="h-title">만들면서 배운 점</h2>
-  </div>
-  <div class="grid roles" data-step>
-    <div class="role">
-      <p class="label">AI의 활용</p>
-      <p>아이디어 탐색, 그래픽 초안, 웹 구현과 반응 분석 보조</p>
+  <section id="A-2" class="scene" aria-labelledby="demo-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">작품과 시연</p><h2 id="demo-title">V3(최종) · 연주 시연</h2></header>
+      <figure class="demo">
+        <video id="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="assets/v3-seven-poster.jpg">
+          <source src="assets/v3-seven-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption>기본 비트 ON/OFF, 일곱 악기 입력, 악기 교체와 합주 · 실제 화면 1.25배속</figcaption>
+      </figure>
+      <a class="text-link" href="https://playjam-jam.github.io/preview/?rev=415e661" target="_blank" rel="noopener">직접 연주하기 ↗</a>
     </div>
-    <div class="role">
-      <p class="label">디자인 결정</p>
-      <p>그래픽의 형태와 색, 모바일 우선 입력 구조, 화면에 남길 요소</p>
+  </section>
+
+  <section id="B" class="scene" aria-labelledby="origin-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">출발점</p><h2 id="origin-title">일렉기타와 합주 경험에서 시작</h2><p>연주가 익숙하지 않아도 소리와 그래픽을 조합할 수 있도록.</p></header>
+      <p class="origin-flow">전자적인 인상 <span>→</span> 뾰족한 형태 <span>→</span> 네온 컬러 <span>→</span> 그래픽 기호</p>
+      <figure><div id="glyph-grid" class="glyph-grid" role="img" aria-label="악기 6종의 그래픽 기호 36개"></div>
+        <figcaption>V1 원본 기호 36개. 초기 그래픽 20개는 벡터 초안의 형태와 색을 직접 다듬어 제작했다.</figcaption>
+      </figure>
     </div>
-  </div>
-  <p class="lesson grid" data-step><span></span><span>지금은 네 박 연주를 유지한다. 다음에는 처음 만난 사람이 도움 없이 한 박을 찍고 재생하는지 확인한다.</span></p>
-  <div class="closing" data-step>
-    <div class="closing-staff" id="closing-staff" aria-hidden="true"></div>
-    <p class="closing-copy">같은 네 박, 각자의 합주.</p>
-    <a class="button primary large" href="https://playjam-jam.github.io/preview/?rev=415e661" target="_blank" rel="noopener">PLAY JAM 체험 ↗</a>
-  </div>
-</section>
+  </section>
+
+  <section id="C" class="scene" aria-labelledby="v1-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">V1 · 첫 연주 방식</p><h2 id="v1-title">왜 오선지에서 시작했을까?</h2><p>놓은 기호가 어디에 있는지 보면서 내가 만든 소리를 합주로 들어볼 수 있게 했다. 처음엔 PC에서 기호를 자유롭게 놓는 경험을 중심에 뒀다.</p></header>
+      <div class="device-pair">
+        <figure><img src="assets/v1-desktop.jpg" alt="V1 데스크톱 편집 화면"><figcaption>데스크톱</figcaption></figure>
+        <figure><img src="assets/v1-edit.jpg" alt="V1 모바일 편집 화면"><figcaption>모바일</figcaption></figure>
+      </div>
+      <p class="fine">보존된 V1 실행 화면 · 데스크톱 1280px / 모바일 390px</p>
+    </div>
+  </section>
+
+  <section id="C-2" class="scene" aria-labelledby="v2-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">V2 · 모바일 확장</p><h2 id="v2-title">휴대폰에서도 같은 악보를 만들 수 있게</h2><p>오선지에서 기호를 조합하는 방식은 살리고, 모바일 입력과 시작 안내를 더했다.</p></header>
+      <div class="device-pair">
+        <figure><img src="assets/v2-desktop.jpg" alt="V2 데스크톱 편집 화면"><figcaption>데스크톱</figcaption></figure>
+        <figure><img src="assets/v2-edit.jpg" alt="V2 모바일 편집 화면"><figcaption>모바일</figcaption></figure>
+      </div>
+      <p class="fine">보존된 V2 실행 화면 · 데스크톱 1280px / 모바일 390px</p>
+    </div>
+  </section>
+
+  <section id="C-3" class="scene" aria-labelledby="guess-title" hidden>
+    <div class="scene-body text-scene">
+      <header class="scene-heading"><p class="eyebrow">검증 가설</p><h2 id="guess-title">기호를 놓을 수 있으면<br>소리를 스스로 찾아 조합할까?</h2></header>
+      <p>첫 입력을 해내면, 여러 소리를 골라 연주하는 재미까지 이어질 것으로 예상했다.</p>
+      <p class="underline reveal">첫 입력 → 소리 탐색 → 합주 재생</p>
+    </div>
+  </section>
+
+  <section id="D" class="scene" aria-labelledby="method-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">공개와 질문</p><h2 id="method-title">작품을 어떻게 보여줬을까?</h2></header>
+      <div class="methods-grid">
+        <article><p class="eyebrow">초대 유입</p><h3>지인 <span class="ring reveal">8명</span>에게 직접 공개</h3><p>11월 20일 링크를 보내고 주변 공유를 부탁했다. 11월 22–26일 설문 응답 13건을 받았다.</p></article>
+        <article><p class="eyebrow">자연 유입</p><h3>인스타그램 공개 링크</h3><p>그래픽과 악보 화면을 담은 릴스와 함께 공개하고, 링크로 들어온 방문을 Clarity에서 살폈다.</p></article>
+      </div>
+      <p class="fine">초대 인원, 설문 응답, 방문 세션은 집계 범위가 다르다.</p>
+    </div>
+  </section>
+
+  <section id="D-2" class="scene" aria-labelledby="question-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">공개와 질문</p><h2 id="question-title">첫 연주까지 갈 수 있었을까?</h2></header>
+      <div class="question-layout">
+        <div>
+          <h3>핵심 질문</h3>
+          <ol class="questions">
+            <li>첫 기호를 놓고 재생할 수 있었는가?</li>
+            <li>무엇이 매력적이었고, 실제로 재미있었는가?</li>
+            <li>어떤 기기로 시작했고 어디가 불편했는가?</li>
+          </ol>
+        </div>
+        <figure class="reel"><video src="assets/reel.mp4" controls playsinline preload="metadata" muted></video><figcaption>인스타그램 공개용 릴스</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="D-3" class="scene" aria-labelledby="evidence-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">공개와 질문</p><h2 id="evidence-title">설문 응답과 실제 방문 기록</h2></header>
+      <div class="study-tabs" role="tablist" aria-label="조사 자료">
+        <button type="button" role="tab" id="tab-survey" aria-controls="panel-survey" aria-selected="true">설문</button>
+        <button type="button" role="tab" id="tab-clarity" aria-controls="panel-clarity" aria-selected="false" tabindex="-1">Clarity</button>
+      </div>
+      <div class="tab-stack">
+        <section role="tabpanel" id="panel-survey" aria-labelledby="tab-survey">
+          <table><caption>11/22–26 설문 13건</caption><tbody>
+            <tr><th scope="row">화면 매력과 재미</th><td><ul class="item-list"><li>화면 매력·재미 점수</li><li>인상 깊었던 장면</li></ul></td></tr>
+            <tr><th scope="row">첫 조작과 재생</th><td><ul class="item-list"><li>첫 기호 배치 여부</li><li>도움말 열람</li><li>재생 시작 여부</li></ul></td></tr>
+            <tr><th scope="row">이용 환경</th><td><ul class="item-list"><li>체험 기기</li><li>입력 방식과 사용 시간</li></ul></td></tr>
+          </tbody></table>
+        </section>
+        <section role="tabpanel" id="panel-clarity" aria-labelledby="tab-clarity" hidden>
+          <table><caption>11/06–12/03 Clarity 마감 집계</caption><tbody>
+            <tr><th scope="row">전체</th><td>185세션 / 고유 사용자 111명</td></tr>
+            <tr><th scope="row">직접 초대 링크</th><td>21세션 / 고유 사용자 10명</td></tr>
+            <tr><th scope="row">인스타그램 링크</th><td>9세션 / 고유 사용자 8명</td></tr>
+          </tbody></table>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="E" class="scene" aria-labelledby="appeal-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">응답과 행동</p><h2 id="appeal-title">화면의 매력과 연주의 재미</h2></header>
+      <div class="visual-grid">
+        <figure class="bars" aria-label="4~5점 응답: 화면 매력 10명, 재미 8명, 전체 13명">
+          <div class="bar-row"><span>화면 매력</span><b class="ring reveal">10/13</b><i class="bar" style="--fill:76.92%;--tone:var(--drum)"></i></div>
+          <div class="bar-row"><span>재미</span><b>8/13</b><i class="bar" style="--fill:61.54%;--tone:var(--keys)"></i></div>
+          <figcaption>설문 13건 · 각 항목에서 4~5점을 준 응답</figcaption>
+        </figure>
+        <div class="speech">
+          <q>직관적인 아이콘과 통일성있는 테마</q><cite>P01 · 설문 주관식</cite>
+          <p class="fine">화면 매력 4점, 재미 1점으로 답한 사례도 있었다. P10</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="E-2" class="scene" aria-labelledby="entry-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">응답과 행동</p><h2 id="entry-title">첫 입력에서 갈렸다.</h2><p>완료 7명, 시도 후 미완료 3명, 미시도 3명</p></header>
+      <div class="visual-grid">
+        <figure class="bars" aria-label="첫 입력을 마친 사람의 높은 재미 응답 7명 중 7명, 미완료와 미시도는 6명 중 1명">
+          <div class="bar-row"><span>입력 완료</span><b class="ring reveal">7/7</b><i class="bar" style="--fill:100%;--tone:var(--keys)"></i></div>
+          <div class="bar-row"><span>미완료·미시도</span><b>1/6</b><i class="bar" style="--fill:16.67%;--tone:var(--keys)"></i></div>
+          <figcaption>각 집단에서 재미에 4~5점을 준 응답 · 설문상 연관성</figcaption>
+        </figure>
+        <div class="speech"><q class="underline reveal">설명이 부족한 느낌</q><cite>P05 · 설문 주관식</cite></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="E-3" class="scene" aria-labelledby="mobile-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">응답과 행동</p><h2 id="mobile-title">13명 중 12명이 모바일에서 시작</h2></header>
+      <div class="visual-grid device-evidence">
+        <div>
+          <dl class="numbers"><div><dt>모바일</dt><dd>7명</dd></div><div><dt>모바일 → PC</dt><dd>5명</dd></div><div><dt>PC</dt><dd>1명</dd></div></dl>
+          <div class="speech"><q>오선지가 작음</q><cite>P13 · 설문 주관식</cite></div>
+        </div>
+        <figure><img src="assets/v2-edit.jpg" alt="V2 모바일 편집 화면의 작은 오선지"><figcaption>V2 모바일 편집 화면</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="F" class="scene" aria-labelledby="decision-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">나의 판단</p><h2 id="decision-title">첫 입력을 먼저 바꾸기로 했다.</h2><p>가설은 ‘자유롭게 놓을 수 있으면 스스로 소리를 탐색한다’였다. 응답 13건을 다시 보니 <strong class="ring reveal">6명</strong>이 첫 기호를 놓지 못했거나 시도하지 않아, 재생 안내보다 첫 입력을 먼저 손보기로 했다.</p></header>
+      <div class="methods-grid decisions">
+        <article><h3><span class="decision-icon" data-icon="0-4"></span>수정</h3><p>휴대폰에서 음을 놓을 위치를 바로 알 수 있도록 반복하는 네 박을 고정했다.</p></article>
+        <article><h3><span class="decision-icon" data-icon="2-3"></span>유지</h3><p>시각적 매력은 10/13명이 4~5점으로 평가했다. 그래픽과 소리를 조합해 듣는 경험은 살렸다.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="F-2" class="scene" aria-labelledby="decision-extra-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">나의 판단</p><h2 id="decision-extra-title">덜어낸 것과 확인할 것</h2></header>
+      <div class="methods-grid decisions">
+        <article><h3><span class="decision-icon" data-icon="3-3"></span>삭제</h3><p>연주할 때 그래픽 옆에 놓였던 ‘주파수’와 ‘악기별 타격’ 설명을 덜고, 그래픽이 먼저 보이게 했다.</p></article>
+        <article><h3><span class="decision-icon" data-icon="4-4"></span>추가 확인</h3><p>재생 지연 보고 이후 녹화에서 재생선이 움직이는 건 확인했다. 지연 원인과 실제 소리 출력은 확인 과제로 남겼다.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="G" class="scene" aria-labelledby="change-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">V1 → V2 → V3</p><h2 id="change-title">자유로운 오선지에서 모바일의 네 박으로</h2></header>
+      <div class="version-compare">
+        <figure><img src="assets/v1-edit.jpg" alt="V1 모바일 폭에서 본 오선지"><figcaption><b>V1</b> 기호를 자유롭게 놓는 악보</figcaption></figure>
+        <figure><img src="assets/v2-edit.jpg" alt="V2 모바일 편집 화면"><figcaption><b>V2</b> 기존 오선지를 모바일로 확장</figcaption></figure>
+        <figure><img src="assets/v3-edit.jpg" alt="V3 모바일 네 박 편집 화면"><figcaption><b>V3(최종)</b> 악기별 네 박 직접 입력</figcaption></figure>
+      </div>
+      <p class="fine">모바일 폭 390px의 실제 캡처 · V3는 연주 중 화면</p>
+    </div>
+  </section>
+
+  <section id="G-2" class="scene" aria-labelledby="small-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">작은 변경</p><h2 id="small-title">같은 리듬에서 악기만 바꾸기</h2></header>
+      <div class="methods-grid">
+        <article><p class="eyebrow">이전</p><h3>조합 편집 → 자리 선택 → 적용</h3><p>악기 하나를 바꿔도 조합 창을 열고 같은 자리를 다시 찾아야 했다.</p></article>
+        <article><p class="eyebrow">최종</p><h3><span class="underline reveal">악기 이름 → 소리 비교 → 닫기</span></h3><p>기존 리듬으로 들은 뒤 적용하고, 직전 교체는 되돌릴 수 있다.</p></article>
+      </div>
+      <p class="fine">데스크톱과 모바일에서 같은 리듬으로 미리듣기·교체·되돌리기 확인</p>
+    </div>
+  </section>
+
+  <section id="H" class="scene" aria-labelledby="followup-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">결말 · 후속 반응</p><h2 id="followup-title">V3를 다시 보여준 뒤</h2><p>가족, 가까운 친구, 이전 설문 참여자에게서 <strong class="underline reveal">조작이 간단해졌다는 의견</strong>을 들었다.</p></header>
+      <p class="fine">정성 의견 요약 · 같은 과제로 측정한 전후 비교는 아직 없다.</p>
+      <div class="methods-grid compact">
+        <article><h3>다시 초대한다면</h3><p>첫 입력에서 멈춘 사람과 처음 접하는 모바일 비전공자가 도움 없이 한 박을 놓고 재생하는지 비교한다.</p></article>
+        <article><h3>다른 발견 경로</h3><p>인스타그램에서는 거의 바로 나가거나 기호를 여러 줄 놓는 두 행동이 함께 보였다. 전시 영상 옆 QR로 처음 만난 관람자의 첫 입력과 재생도 살펴볼 수 있다.</p></article>
+      </div>
+      <p class="fine">새 초대·전시 QR 비교는 후속 검증안</p>
+    </div>
+  </section>
+
+  <section id="H-2" class="scene" aria-labelledby="learn-title" hidden>
+    <div class="scene-body">
+      <header class="scene-heading"><p class="eyebrow">결말 · 제작 소감</p><h2 id="learn-title">AI가 만든 선택지, 내가 정한 방향</h2></header>
+      <div class="methods-grid roles">
+        <article><h3>AI에 맡긴 일</h3><ul><li>아이디어를 펼치고 악기 기호의 벡터 초안을 만들었다.</li><li>웹 기능과 반응형 화면을 구현하고 조작 시안을 비교했다.</li><li>설문 답변과 방문 기록에서 확인할 패턴을 정리했다.</li></ul></article>
+        <article><h3>내가 내린 판단</h3><ul><li>기호의 모양과 색을 직접 조정하고, 반응이 좋았던 그래픽과 합주는 남겼다.</li><li>13건의 답변을 다시 보고 첫 입력을 우선했다. 모바일에선 네 박의 위치가 먼저 보여야 한다고 판단했다.</li><li>화면에 추가된 그래픽 설명을 덜고, 자주 쓰는 악기 교체 동작을 연주 화면으로 옮겼다.</li></ul></article>
+      </div>
+      <p class="takeaway"><span class="underline reveal">지금은 네 박 연주를 유지한다.</span> 다음에는 처음 만난 사람의 첫 입력을 다시 본다.</p>
+    </div>
+  </section>
+
+  <section id="H-3" class="scene closing" aria-labelledby="closing-title" hidden>
+    <div class="scene-body">
+      <div id="closing-staff" class="staff" aria-hidden="true"></div>
+      <h2 class="wordmark closing-brand" id="closing-title"><img src="assets/playjam-mark.png" alt=""> <span>PLAY JAM</span></h2>
+      <a class="button primary" href="https://playjam-jam.github.io/preview/?rev=415e661" target="_blank" rel="noopener">PLAY JAM 체험 ↗</a>
+      <p class="fine">디지털디자인 기말발표 · 양서영</p>
+    </div>
+  </section>
 </main>
 
-<footer class="site-foot grid">
-  <p><span class="wordmark small">PLAY JAM</span> 디지털디자인 기말발표 · 양서영 · 2026</p>
-  <p>작품 웹 <a href="https://playjam-jam.github.io/preview/?rev=415e661" target="_blank" rel="noopener">playjam-jam.github.io/preview</a></p>
-  <p>자료 · 설문 13건(11/22–26) · Clarity 11/06–12/03 마감 집계 · 실제 화면 캡처 · 응답자는 익명 ID로 표기</p>
-</footer>
-
-<nav id="hud" aria-label="발표 장면 이동">
-  <button id="previous-step" type="button" aria-label="이전 장면" aria-keyshortcuts="Shift+Enter Shift+Space">←</button>
+<nav class="deck-controls" aria-label="발표 장면 이동">
+  <button id="previous-step" type="button" aria-label="이전 장면">←</button>
   <output id="hud-step" aria-live="off">1</output>
-  <button id="next-step" type="button" aria-label="다음 장면" aria-keyshortcuts="Enter Space">→</button>
+  <button id="next-step" type="button" aria-label="다음 장면">다음 →</button>
 </nav>
-
 <script src="assets/icons.js"></script>
-<script src="presentation.js?v=layer-demo-1"></script>
+<script src="presentation.js?v=review-deck-1"></script>
 </body>
 </html>
