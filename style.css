@@ -769,3 +769,23 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   #deck #E .findings-grid article:last-child .mini-results{grid-template-columns:1fr;gap:.2em}
   #deck #E .findings-grid article:last-child .mini-results div{flex-direction:row}
 }
+
+.survey-voices{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:clamp(12px,3vw,36px);
+  margin-block-start:clamp(4px,1.1vh,10px);
+}
+.survey-voice{
+  min-width:0;display:grid;grid-row:span 4;grid-template-rows:subgrid;
+  gap:clamp(4px,.6vh,8px);align-content:start;
+}
+#deck .scene-body .survey-voice h3{font-size:var(--caption-size)}
+.survey-voice blockquote{margin:0;align-self:start}
+.survey-voice blockquote p{line-height:1.35}
+.survey-voice blockquote footer{margin-block-start:.15em}
+.survey-voice .copy-list{gap:.13em}
+.survey-voice .oral-feedback{align-self:start}
+.survey-voice .oral-feedback>p:first-child{margin-block-end:.12em}
+@media(max-width:480px){
+  .survey-voices{column-gap:10px;word-break:normal}
+}
