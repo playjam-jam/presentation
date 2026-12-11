@@ -8,6 +8,9 @@ const deck = $("#deck");
 const previous = $("#previous-step");
 const next = $("#next-step");
 const count = $("#hud-step");
+const galleryDialog = $(".gallery-dialog");
+const galleryImage = galleryDialog.querySelector("img");
+const galleryTitle = $("#gallery-dialog-title");
 const sceneCue = new Audio("assets/playjam-scene-rim.wav");
 sceneCue.preload = "auto";
 const pick = id => (window.JAM_ICONS || []).find(item => item.id === id);
@@ -138,7 +141,7 @@ function chapterState(id) {
   chapters.forEach(link => link.setAttribute("aria-current", String(link.hash === chapter)));
 }
 function indexFromHash(hash) {
-  const sceneHash = {"#C":"#B", "#D-2":"#D", "#D-3":"#D", "#G-2":"#F"}[hash] ?? hash;
+  const sceneHash = {"#C":"#B", "#D-2":"#D", "#D-3":"#D", "#G-2":"#F", "#H-2":"#H"}[hash] ?? hash;
   return scenes.findIndex(scene => "#" + scene.id === sceneHash);
 }
 document.addEventListener("click", e => {
@@ -150,10 +153,25 @@ document.addEventListener("click", e => {
   show(index, true, true);
   link.blur();
 });
+all(".gallery-zoom").forEach(button => {
+  button.addEventListener("click", () => {
+    const thumbnail = button.querySelector("img");
+    galleryImage.src = thumbnail.currentSrc || thumbnail.src;
+    galleryImage.alt = thumbnail.alt;
+    galleryTitle.textContent = thumbnail.alt;
+    galleryDialog.showModal();
+  });
+});
+galleryDialog.querySelector("button").addEventListener("click", () => galleryDialog.close());
+galleryDialog.addEventListener("click", e => {
+  if (e.target !== galleryDialog) return;
+  const {left, top, right, bottom} = galleryDialog.getBoundingClientRect();
+  if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) galleryDialog.close();
+});
 previous.addEventListener("click", () => advance(-1));
 next.addEventListener("click", () => advance(1));
 document.addEventListener("keydown", e => {
-  if (e.defaultPrevented || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (galleryDialog.open || e.defaultPrevented || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
   const forward = e.key === "Enter" || e.key === " " || e.code === "Space" || e.key === "ArrowRight";
   const back = e.key === "ArrowLeft";
   if (!forward && !back) return;
