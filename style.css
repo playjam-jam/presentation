@@ -750,7 +750,7 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 #deck #G .version-gallery img{
   width:auto;height:auto;justify-self:start;
   max-height:clamp(78px,21vh,176px);
-  border:1px solid var(--ink);
+  border:1px solid var(--line);
 }
 #deck #G .version-gallery figure:last-child img{max-height:clamp(104px,23vh,210px)}
 @media(max-width:620px){
