@@ -797,11 +797,7 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   display:grid;gap:var(--item-space);
   margin-block-start:clamp(6px,1.4vh,18px);
 }
-.comparison-rationale{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:var(--section-item-gap) var(--group-space);
-}
-.comparison-rationale p{color:var(--muted)}
+.comparison-rationale,.comparison-reason{color:var(--muted)}
 .comparison-rationale strong{color:var(--ink)}
 .comparison-rationale .text-link{display:inline-block}
 .control-comparisons{display:grid}
@@ -819,18 +815,25 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   display:grid;grid-template-columns:var(--comparison-details);gap:var(--comparison-gap);
 }
 .comparison-versions>div>a:last-child{grid-column:3}
-#deck #F-2 .comparison-rationale p{font-size:var(--caption-size);line-height:1.4}
+#deck #F-2 :is(.comparison-rationale,.comparison-reason){font-size:var(--caption-size);line-height:1.45}
 #deck #F-2 .control-comparisons dd{line-height:1.36}
 .control-comparisons dd>span:first-child{color:var(--muted)}
-.control-transition{color:var(--accent);text-align:center;font-size:1.16em;line-height:1;font-weight:700}
+.control-comparisons dd{row-gap:var(--section-item-gap)}
+.comparison-reason{grid-column:1 / -1}
+.comparison-mobile-label{display:none}
+.control-transition{color:var(--accent);text-align:center;font-size:1.3em;line-height:1;font-weight:700}
+.control-transition::before{content:"→"}
 @media(max-width:620px){
   .implementation-changes{
     --comparison-columns:minmax(0,1fr);
     --comparison-version-column:1;
-    --comparison-details:minmax(0,1fr) 1.25rem minmax(0,1.1fr);
   }
-  .implementation-summary,.implementation-summary>section,.comparison-rationale{grid-template-columns:minmax(0,1fr)}
+  .implementation-summary,.implementation-summary>section,.control-comparisons dd{grid-template-columns:minmax(0,1fr)}
+  .comparison-versions>div{display:flex;flex-wrap:wrap}
   .implementation-summary>section,.control-comparisons>div{row-gap:var(--item-space)}
+  .control-transition{text-align:start}
+  .control-transition::before{content:"↓"}
+  .comparison-mobile-label{display:inline-block;margin-inline-end:.4em;color:var(--accent);font-weight:700}
 }
 
 @media(max-width:620px){
