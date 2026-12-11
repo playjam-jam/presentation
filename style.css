@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .scene{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;overflow:hidden;padding:clamp(9px,2vh,26px) var(--gutter)}
 .scene-body{width:min(100%,1280px);display:grid;gap:clamp(10px,1.9vh,24px);transform:scale(var(--fit,1));transform-origin:center}
 .scene:not(.opening,.closing){align-items:start;padding-top:clamp(22px,6vh,64px)}
-.scene:not(.opening,.closing) .scene-body{transform-origin:top center}
+.scene:not(.opening,.closing) .scene-body{transform-origin:top left}
 .scene-heading{display:grid;gap:clamp(3px,1vh,10px)}
 .eyebrow,.fine,figcaption,caption,cite{color:var(--muted);font-size:var(--caption-size);font-weight:500;line-height:1.4}
 .eyebrow{color:var(--accent);letter-spacing:.02em}
@@ -237,7 +237,7 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   .reflection-tools dd{margin-inline-start:.4em}
 }
 @media(max-width:360px){
-  #H{padding-block:6px;padding-inline:10px}
+  #H{padding-block:6px}
   #H .scene-body{gap:5px}
   #H .scene-heading{gap:3px}
   #H .scene-heading p{font-size:14px;line-height:1.35}
@@ -802,8 +802,6 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 }
 
 #deck #E-2 .survey-voices{margin-top:0;row-gap:clamp(7px,1.8vh,17px)}
-#deck #E-2 .survey-voice :is(h3,.fine){font-size:var(--text-size)}
-#deck #E-2 .survey-voice blockquote p{font-size:var(--subheading-size)}
 #deck #E-2 .survey-voice blockquote footer{font-size:var(--caption-size)}
 #deck #E-3 .clarity-evidence{margin-top:0}
 #deck #H-2 .reflection-tools{margin-top:0}
@@ -934,7 +932,26 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 #deck #E .finding-comparison .cross-label{border:0;padding:0}
 #deck #E .finding-comparison .bar-row b{font-size:var(--subheading-size)}
 #deck #E .mini-results{border:0;padding-top:var(--item-space)}
+/* Give spoken evidence and concrete changes a distinct reading size. */
+#deck :is(#E-2,#F-2){
+  --detail-size:clamp(18px,1.78vw,26px);
+  --key-point-size:clamp(24px,2.25vw,36px);
+}
 #deck #E-2 .survey-voice h3{font-size:var(--subheading-size)}
+#deck #E-2 .survey-voice blockquote p{
+  font-size:var(--key-point-size);
+  line-height:1.25;
+  text-wrap:balance;
+}
+#deck #E-2 .survey-voice :is(.supporting-quotes,.oral-feedback) .fine{
+  font-size:var(--detail-size);
+  line-height:1.5;
+}
+#deck #F-2 .implementation-columns{
+  font-size:var(--detail-size);
+}
+#deck #F-2 .implementation-columns h3{font-size:var(--key-point-size)}
+#deck #F-2 .control-phase-after{font-size:var(--subheading-size)}
 #deck #E-2 .oral-feedback{margin-block-start:var(--item-space);border:0;padding-top:0}
 #deck #E-2 .oral-feedback .oral-feedback-label{font-size:var(--caption-size)}
 #deck #F .design-judgment p+p{margin-top:var(--item-space)}
