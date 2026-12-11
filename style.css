@@ -604,8 +604,6 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 #deck .answer-card{display:grid;align-content:start;gap:10px}
 #deck .scene-body .answer-number{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
 #deck .answer-card h3{line-height:1.35}
-#deck #F-2 .redesign-features .comparison-columns{border:0}
-#deck #F-2 .redesign-features .comparison-result{color:var(--ink)}
 #deck #F .redesign-features{margin-bottom:4px}
 .version-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,32px)}
 .version-gallery article{min-width:0;display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:8px}
@@ -613,8 +611,6 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 .version-gallery img{width:100%;height:clamp(78px,21vh,176px);object-fit:contain;object-position:left bottom}
 .version-gallery figure:last-child img{height:clamp(104px,23vh,210px)}
 #deck #H .reflection-tools .copy-list{font-size:inherit;gap:3px}
-@media(min-width:761px){
-}
 @media(max-width:620px){
   .version-gallery{gap:9px}
   .version-gallery img{height:clamp(42px,12vh,100px)}
@@ -810,7 +806,6 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 #deck #E-2 .survey-voice blockquote p{font-size:var(--subheading-size)}
 #deck #E-2 .survey-voice blockquote footer{font-size:var(--caption-size)}
 #deck #E-3 .clarity-evidence{margin-top:0}
-#deck #F-2 .changes{grid-column:1/-1}
 #deck #H-2 .reflection-tools{margin-top:0}
 #deck #H-2 .credits{font-size:var(--text-size);row-gap:clamp(12px,2.4vh,25px)}
 @media(max-width:620px){
@@ -834,13 +829,12 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   #deck #G .version-gallery figure:first-of-type img{max-height:clamp(176px,24vh,240px)}
 }
 
-#deck #F-2 .change-list .comparison-arrow{
-  list-style:none;color:var(--accent);text-align:center;font-weight:700;
+#deck #F-2 .implementation-columns{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);
 }
-#deck #F-2 .comparison-arrow::before{content:"↓"}
-@media(min-width:761px){
-  #deck #F-2 .changes{--comparison-grid:minmax(110px,.62fr) minmax(0,1fr) clamp(26px,2.4vw,32px) minmax(0,1fr)}
-  #deck #F-2 :is(.change-list>li,.comparison-columns){grid-template-columns:var(--comparison-grid);column-gap:clamp(12px,2vw,25px)}
-  #deck #F-2 .comparison-columns span:last-child{grid-column:4}
-  #deck #F-2 .comparison-arrow::before{content:"→"}
+#deck #F-2 .implementation-columns .copy-list{gap:clamp(7px,1.6vh,16px)}
+#deck #F-2 .control-transition{color:var(--accent)}
+@media(max-width:620px){
+  #deck #F-2 .implementation-columns{grid-template-columns:1fr;row-gap:12px}
+  #deck #F-2 .implementation-columns .copy-list{gap:4px}
 }

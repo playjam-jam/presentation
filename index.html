@@ -7,7 +7,7 @@
 <meta name="description" content="PLAY JAM의 출발점, 사용자 반응과 디자인 결정, V3 결과">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="style.css?v=touch-comparison-1">
+<link rel="stylesheet" href="style.css?v=v3-controls-1">
 </head>
 <body>
 <header class="topbar">
@@ -289,27 +289,31 @@
 
   <section id="F-2" class="scene" aria-labelledby="comparison-title" hidden>
     <div class="scene-body">
-      <header class="scene-heading"><p class="eyebrow">나의 판단과 V3 연주 구조 재설계</p><h2 id="comparison-title">V3에서 달라진 첫 입력과 악기 교체</h2></header>
-      <div class="redesign-features">
-        <div class="changes evidence-readout">
-          <div class="comparison-columns" aria-hidden="true"><span>변경 전</span><span>변경 후</span></div>
-          <ul class="copy-list change-list">
-            <li><strong>첫 소리 내는 과정</strong>
-              <ul class="copy-list">
-                <li><b class="copy-label">변경 전</b>오선지에서 기호를 놓을 위치를 고른 뒤 재생</li>
-                <li class="comparison-arrow" aria-hidden="true"></li>
-                <li class="comparison-result"><b class="copy-label">변경 후</b>모바일 화면에 악기별로 네 박의 터치 칸을 배치. 누르면 바로 소리가 나고, 다음 루프에서도 같은 박에 반복</li>
-              </ul>
-            </li>
-            <li><strong>악기 바꾸기</strong>
-              <ul class="copy-list">
-                <li><b class="copy-label">변경 전</b>악기나 테마를 고른 뒤 오선지에 기호를 놓고 재생</li>
-                <li class="comparison-arrow" aria-hidden="true"></li>
-                <li class="comparison-result"><b class="copy-label">변경 후</b>악기 이름 옆 ↓·↑를 한 번 눌러 음색 교체. 재생과 기존 박자는 그대로 유지</li>
-              </ul>
-            </li>
+      <header class="scene-heading"><p class="eyebrow">나의 판단과 V3 연주 구조 재설계</p><h2 id="comparison-title">V3에 남긴 연주 경험과 바꾼 조작</h2></header>
+      <div class="methods-grid implementation-columns">
+        <article>
+          <h3>유지</h3>
+          <ul class="copy-list">
+            <li>악기별 기호와 색으로 소리를 구분하고, 연주에 그래픽이 반응하는 방식</li>
+            <li>여러 악기의 소리를 쌓아 하나의 합주로 듣는 경험</li>
           </ul>
-        </div>
+        </article>
+        <article>
+          <h3>단순화</h3>
+          <ul class="copy-list">
+            <li>오선지에서 기호를 놓을 위치 선택 <span class="control-transition">→</span> 모바일에서 악기별 네 박의 칸을 바로 터치</li>
+            <li>초기 V3의 조합 편집 창에서 선택·적용 <span class="control-transition">→</span> 악기 이름 옆 ↓·↑로 바로 교체</li>
+            <li>박자 칸을 길게 눌러 해당 칸을 한 번에 비우기</li>
+          </ul>
+        </article>
+        <article>
+          <h3>강화</h3>
+          <ul class="copy-list">
+            <li>터치한 순간 소리가 나고, 다음 루프의 같은 박에서도 반복</li>
+            <li>연주를 이어가며 같은 리듬에서 악기 음색 비교</li>
+            <li>한 칸에 최대 네 타격을 넣고, 루프와 멜로디를 함께 조합</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
