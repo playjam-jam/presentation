@@ -735,9 +735,10 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 .survey-voice{display:grid;align-content:start;gap:var(--item-space)}
 .voice-list{display:grid;gap:var(--item-space);list-style:none;padding:0}
 .voice-list li{display:grid;gap:2px}
-.voice-list q{quotes:"“" "”";font-weight:700}
-.survey-voice:first-child q{color:var(--keys)}
-.survey-voice:last-child q{color:var(--bass)}
+.voice-list q{quotes:"“" "”";color:var(--ink);font-weight:700}
+.survey-voice:first-child .voice-list>li:first-child>q{color:var(--keys)}
+.survey-voice:last-child .voice-list>li:first-child>q,
+.survey-voice:last-child .oral-voices li:first-child>q{color:var(--bass)}
 .finding-example{display:block;margin-block-start:.55em;color:var(--muted)}
 
 #deck #E .findings-grid{--finding-gap:clamp(6px,1.2vh,10px)}
@@ -924,11 +925,10 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 #deck #E-2 .voice-list q{font-size:var(--text-size);line-height:1.35}
 #deck #E-2 .voice-list>li:first-child>q{font-size:clamp(26px,2.4vw,38px)}
 #deck #E-2 .voice-list .oral-voices{display:grid;gap:var(--section-item-gap);margin-block-start:var(--section-item-gap)}
-#deck #E-2 .oral-voices>.fine{margin:0}
 .oral-voices ul{display:grid;gap:var(--section-item-gap);padding:0;list-style:none}
 #deck #E-2 .oral-voices li:first-child>q{font-size:var(--subheading-size)}
 #deck #E-2 .oral-voices li+li>q{
-  color:var(--muted);font-size:var(--caption-size);font-weight:550;
+  font-size:var(--caption-size);font-weight:550;
 }
 #deck #F-2 .implementation-summary .copy-list{gap:clamp(4px,.6vh,7px)}
 
