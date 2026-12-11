@@ -20,9 +20,9 @@ img,video{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:.24em}
 button{font:inherit;color:inherit;cursor:pointer}
 @media (hover:hover) and (pointer:fine) and (forced-colors:none){
-  body{--rabbit-cursor:url("assets/playjam-rabbit-cursor.png") 31 17;cursor:var(--rabbit-cursor),auto}
-  :is(a[href],button){cursor:var(--rabbit-cursor),pointer}
-  body .deck-controls button[aria-disabled=true]{cursor:var(--rabbit-cursor),default}
+  body{--mark-cursor:url("assets/playjam-mark-cursor.png") 22 6;cursor:var(--mark-cursor),auto}
+  :is(a[href],button){cursor:var(--mark-cursor),pointer}
+  body .deck-controls button[aria-disabled=true]{cursor:var(--mark-cursor),default}
 }
 :focus-visible{outline:2px solid var(--keys);outline-offset:4px}
 .topbar{height:var(--head);position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 var(--gutter);background:var(--bg)}
