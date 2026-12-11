@@ -789,3 +789,16 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 @media(max-width:480px){
   .survey-voices{column-gap:10px;word-break:normal}
 }
+
+#deck #E .findings-grid{--finding-gap:clamp(6px,1.2vh,10px)}
+#deck #E .answer-card .finding-data{
+  min-width:0;display:grid;align-content:start;gap:var(--finding-gap);
+}
+@media(min-width:761px){
+  #deck #E .findings-grid{row-gap:var(--finding-gap)}
+  #deck #E .answer-card{
+    grid-row:span 3;grid-template-rows:subgrid;align-content:normal;
+  }
+}
+.survey-voice:first-child blockquote q{color:var(--keys)}
+.survey-voice:last-child blockquote q{color:var(--bass)}
