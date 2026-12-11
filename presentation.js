@@ -135,7 +135,7 @@ document.addEventListener("keydown", e => {
   const forward = e.key === "Enter" || e.key === " " || e.code === "Space" || e.key === "ArrowRight";
   const back = e.key === "ArrowLeft";
   if (!forward && !back) return;
-  if (e.target.closest("button,a,video,input,textarea,select,summary,[contenteditable]")) return;
+  if (e.target.closest("button,a,video,input,textarea,select,[contenteditable]")) return;
   e.preventDefault();
   advance(back || e.shiftKey ? -1 : 1);
 });
@@ -143,9 +143,6 @@ addEventListener("hashchange", () => {
   const index = indexFromHash(location.hash);
   if (index >= 0) show(index);
 });
-document.addEventListener("toggle", e => {
-  if (e.target instanceof HTMLDetailsElement) fitScene();
-}, true);
 addEventListener("resize", fitScene);
 document.fonts?.ready.then(fitScene);
 all("img,video").forEach(item => {
