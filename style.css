@@ -856,3 +856,51 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 }
 
 #deck #E-2 .survey-voice q{quotes:"“" "”"}
+
+#deck #E-2 .oral-feedback{
+  border-top:1px solid var(--line);padding-top:.65em;
+}
+#deck #E-2 .oral-feedback .oral-feedback-label{
+  margin-bottom:.35em;color:var(--ink);font-weight:700;
+}
+
+@media(max-width:620px){
+  #deck{
+    --text-size:16px;--caption-size:14px;--subheading-size:19px;
+    --copy-near:6px;--copy-far:20px;--content-top:18px;
+    font-size:var(--text-size);
+  }
+  #deck .scene{
+    overflow-y:auto;overscroll-behavior-y:contain;
+    touch-action:pan-y pinch-zoom;
+  }
+  #deck .scene:not(.opening,.closing){
+    display:block;padding-bottom:28px;
+  }
+  #deck .scene-body{transform:none;gap:18px;line-height:1.55}
+  #deck .scene-body :is(p,li,dd,figcaption,.bar-row span){word-break:keep-all;overflow-wrap:anywhere}
+  #deck :is(.opening,.closing){
+    display:flex;flex-direction:column;justify-content:safe center;
+    align-items:center;gap:14px;
+  }
+  #deck :is(.opening,.closing) .scene-credit{position:static}
+  #deck #A-2 .intro-gallery,
+  #deck #B .version-layout,#deck #C-2 .version-layout,#deck #C-2 .theme-samples,
+  #deck #C-3 .hypothesis-grid,#deck #D .approved-methods,
+  #deck #E .findings-grid,#deck #E-2 .survey-voices,#deck #E-3 .clarity-evidence,
+  #deck #F .redesign-features,#deck #F .redesign-priorities,#deck #F-2 .implementation-columns,
+  #deck #G .version-gallery,#deck #H .reflection-grid,#deck #H-2 .credits{
+    grid-template-columns:minmax(0,1fr);row-gap:20px;
+  }
+  #deck #A-2 .scene-body>.text-link{grid-row:2}
+  #deck #A-2 .intro-gallery figure:last-child{width:min(100%,300px)}
+  #deck #C-2 .version-shot{max-width:none}
+  #deck #C-2 .theme-samples figure{grid-template-columns:minmax(52px,.3fr) minmax(0,1fr)}
+  #deck #E .findings-grid{grid-template-areas:none;grid-template-rows:auto}
+  #deck #E .findings-grid .answer-card:nth-child(n){grid-area:auto}
+  #deck #G .version-gallery article{grid-row:auto;grid-template-rows:auto}
+  #deck #G .version-gallery article+article{border-top:1px solid var(--line);padding-top:14px}
+  #deck #G .version-gallery figure:first-of-type{padding-bottom:8px}
+  #deck #G .version-gallery img{width:100%;max-height:none}
+  #deck #G .version-gallery figure:last-of-type img{width:min(100%,225px);max-height:none}
+}

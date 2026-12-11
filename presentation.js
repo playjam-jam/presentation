@@ -14,6 +14,7 @@ const pick = id => (window.JAM_ICONS || []).find(item => item.id === id);
 let current = 0;
 let leaving = null;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const mobileReading = matchMedia("(max-width: 620px)");
 
 function iconImage(icon) {
   const image = new Image();
@@ -46,11 +47,15 @@ all("[data-icon]").forEach(node => {
 function fitScene() {
   const scene = scenes[current];
   const body = scene.querySelector(".scene-body");
+  const findings = body.querySelector(".findings-content");
+  findings?.style.removeProperty("zoom");
+  if (mobileReading.matches) {
+    body.style.setProperty("--fit", "1");
+    return;
+  }
   const style = getComputedStyle(scene);
   const room = deck.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-  const findings = body.querySelector(".findings-content");
   if (findings) {
-    findings.style.removeProperty("zoom");
     if (body.offsetHeight > room && CSS.supports("zoom", "1")) {
       // Fit the content within the available height without narrowing the slide.
       let lower = 0;
@@ -116,6 +121,7 @@ function show(index, userAction = false, byChapter = false) {
   }
   current = index;
   scenes.forEach((scene, i) => { scene.hidden = i !== index && !(shouldAnimate && scene === old); });
+  if (direction && mobileReading.matches) target.scrollTop = 0;
   if (shouldAnimate) animateTurn(old, target, direction, byChapter);
   chapterState(target.id);
   count.textContent = (index + 1) + " / " + scenes.length;
