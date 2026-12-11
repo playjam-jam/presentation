@@ -833,7 +833,6 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);
 }
 #deck #F-2 .implementation-columns .copy-list{gap:clamp(7px,1.6vh,16px)}
-#deck #F-2 .control-transition{color:var(--accent)}
 @media(max-width:620px){
   #deck #F-2 .implementation-columns{grid-template-columns:1fr;row-gap:12px}
   #deck #F-2 .implementation-columns .copy-list{gap:4px}
@@ -841,3 +840,17 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 
 #deck #F-2 .control-phases{display:grid;gap:clamp(8px,1.5vh,16px)}
 #deck #F-2 .control-phase{color:var(--muted);font-size:var(--caption-size);margin-bottom:.35em}
+
+#deck :is(.redesign-priorities,.implementation-columns)>article:nth-child(1){--priority-color:var(--keys)}
+#deck :is(.redesign-priorities,.implementation-columns)>article:nth-child(2){--priority-color:var(--accent)}
+#deck :is(.redesign-priorities,.implementation-columns)>article:nth-child(3){--priority-color:var(--bass)}
+#deck #F .priority-label,#deck #F-2 .implementation-columns h3{color:var(--priority-color)}
+#deck #F-2 .control-phase-after{
+  display:flex;align-items:center;gap:.4em;
+  border-top:1px solid var(--line);padding-top:.35em;
+  color:var(--ink);font-weight:700;
+}
+#deck #F-2 .control-transition{
+  color:var(--priority-color);font-size:clamp(24px,2.25vw,32px);
+  line-height:1;
+}
