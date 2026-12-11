@@ -854,3 +854,5 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   color:var(--priority-color);font-size:clamp(24px,2.25vw,32px);
   line-height:1;
 }
+
+#deck #E-2 .survey-voice q{quotes:"“" "”"}
