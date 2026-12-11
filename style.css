@@ -802,3 +802,7 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 }
 .survey-voice:first-child blockquote q{color:var(--keys)}
 .survey-voice:last-child blockquote q{color:var(--bass)}
+
+.findings-content{
+  min-width:0;display:grid;gap:inherit;
+}

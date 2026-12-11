@@ -48,6 +48,22 @@ function fitScene() {
   const body = scene.querySelector(".scene-body");
   const style = getComputedStyle(scene);
   const room = deck.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+  const findings = body.querySelector(".findings-content");
+  if (findings) {
+    findings.style.removeProperty("zoom");
+    if (body.offsetHeight > room && CSS.supports("zoom", "1")) {
+      // Fit the content within the available height without narrowing the slide.
+      let lower = 0;
+      let upper = 1;
+      for (let pass = 0; pass < 6; pass++) {
+        const zoom = (lower + upper) / 2;
+        findings.style.zoom = String(zoom);
+        if (body.offsetHeight <= room) lower = zoom;
+        else upper = zoom;
+      }
+      findings.style.zoom = String(lower || 1);
+    }
+  }
   const fit = Math.min(1, room / Math.max(1, body.offsetHeight));
   body.style.setProperty("--fit", String(fit));
 }
