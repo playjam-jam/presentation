@@ -20,9 +20,9 @@ img,video{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:.24em}
 button{font:inherit;color:inherit;cursor:pointer}
 @media (hover:hover) and (pointer:fine) and (forced-colors:none){
-  body{--mark-cursor:url("assets/playjam-mark-cursor.png") 22 6;cursor:var(--mark-cursor),auto}
-  :is(a[href],button){cursor:var(--mark-cursor),pointer}
-  body .deck-controls button[aria-disabled=true]{cursor:var(--mark-cursor),default}
+  body{--neon-cursor:url("assets/playjam-neon-cursor.png") 2 2;cursor:var(--neon-cursor),auto}
+  :is(a[href],button){cursor:var(--neon-cursor),pointer}
+  body .deck-controls button[aria-disabled=true]{cursor:var(--neon-cursor),default}
 }
 :focus-visible{outline:2px solid var(--keys);outline-offset:4px}
 .topbar{height:var(--head);position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 var(--gutter);background:var(--bg)}
@@ -794,23 +794,43 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   #deck #G .version-gallery figure:first-of-type img{max-height:clamp(176px,24vh,240px)}
 }
 
-#deck #F-2 .implementation-columns{
-  grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);
+#deck .redesign-priorities>article:nth-child(1){--priority-color:var(--keys)}
+#deck .redesign-priorities>article:nth-child(2){--priority-color:var(--accent)}
+#deck .redesign-priorities>article:nth-child(3){--priority-color:var(--bass)}
+#deck #F .priority-label{color:var(--priority-color)}
+
+.implementation-summary{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--group-space);
 }
-#deck :is(.redesign-priorities,.implementation-columns)>article:nth-child(1){--priority-color:var(--keys)}
-#deck :is(.redesign-priorities,.implementation-columns)>article:nth-child(2){--priority-color:var(--accent)}
-#deck :is(.redesign-priorities,.implementation-columns)>article:nth-child(3){--priority-color:var(--bass)}
-#deck #F .priority-label,#deck #F-2 .implementation-columns h3{color:var(--priority-color)}
-.control-comparisons{display:grid;gap:var(--item-space)}
-.control-comparisons>div{border-top:1px solid var(--line);padding-block-start:.4em}
+.implementation-summary>section{
+  display:grid;grid-template-columns:auto minmax(0,1fr);
+  align-content:start;align-items:baseline;gap:clamp(12px,2vw,28px);
+}
+.implementation-keep{--section-heading-color:var(--keys)}
+.implementation-enhance{--section-heading-color:var(--bass)}
+.implementation-changes{
+  --section-heading-color:var(--accent);
+  display:grid;gap:var(--item-space);
+  margin-block-start:clamp(6px,1.4vh,18px);
+}
+.control-comparisons{display:grid}
+.control-comparisons>div{
+  display:grid;grid-template-columns:minmax(8em,.72fr) minmax(0,4fr);
+  align-items:baseline;column-gap:var(--group-space);
+  padding-block:clamp(9px,1.6vh,18px);border-top:1px solid var(--line);
+}
 .control-comparisons dt .fine{color:var(--muted);font-weight:400}
-.control-comparison-key,.control-comparisons dd{
-  display:grid;grid-template-columns:minmax(0,1fr) 2rem minmax(0,1fr);
-  align-items:baseline;gap:.5rem;
+.control-comparisons dd{
+  display:grid;grid-template-columns:minmax(0,min(36%,13em)) 2rem minmax(0,1fr);
+  align-items:baseline;gap:clamp(8px,1.2vw,18px);
 }
-.control-comparison-key span:last-child{grid-column:3}
 .control-comparisons dd>span:first-child{color:var(--muted)}
-.control-transition{color:var(--accent);text-align:center;font-weight:700}
+.control-transition{color:var(--accent);text-align:center;font-size:1.16em;line-height:1;font-weight:700}
+@media(max-width:620px){
+  .implementation-summary,.implementation-summary>section,.control-comparisons>div{grid-template-columns:minmax(0,1fr)}
+  .implementation-summary>section,.control-comparisons>div{row-gap:var(--item-space)}
+  .control-comparisons dd{grid-template-columns:minmax(0,1fr) 1.25rem minmax(0,1.1fr)}
+}
 
 @media(max-width:620px){
   #deck{
@@ -836,7 +856,7 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   #deck #B .version-layout,#deck #C-2 .version-layout,#deck #C-2 .theme-samples,
   #deck #C-3 .hypothesis-grid,#deck #D .approved-methods,
   #deck #E .findings-grid,#deck #E-2 .survey-voices,#deck #E-3 .clarity-evidence,
-  #deck #F .redesign-features,#deck #F .redesign-priorities,#deck #F-2 .implementation-columns,
+  #deck #F .redesign-features,#deck #F .redesign-priorities,
   #deck #G .version-gallery,#deck #H .reflection-grid{
     grid-template-columns:minmax(0,1fr);row-gap:20px;
   }
@@ -880,11 +900,11 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   color:var(--section-heading-color);font-size:var(--subheading-size);font-weight:700;
   line-height:1.25;letter-spacing:-.025em;
 }
-#deck .scene-body :is(.scene-heading>.eyebrow,.hypothesis-number,.priority-label,.method-group dt,.control-comparisons dt,.control-comparison-key){
+#deck .scene-body :is(.scene-heading>.eyebrow,.hypothesis-number,.priority-label,.method-group dt,.control-comparisons dt){
   font-size:var(--label-size);line-height:var(--label-leading);letter-spacing:.01em;
 }
-#deck .scene-body :is(.scene-heading>.eyebrow,.method-group dt,.control-comparisons dt,.control-comparison-key){color:var(--label-color)}
-#deck .scene-body :is(.scene-heading>.eyebrow,.control-comparison-key){font-weight:550}
+#deck .scene-body :is(.scene-heading>.eyebrow,.method-group dt,.control-comparisons dt){color:var(--label-color)}
+#deck .scene-body .scene-heading>.eyebrow{font-weight:550}
 #deck .scene-body :is(.method-group dt,.control-comparisons dt){font-weight:700}
 #deck .scene-body :is(.clarity-evidence,.survey-voices,.findings-content,.approved-methods){
   gap:var(--group-space);
@@ -908,9 +928,9 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 }
 #deck #E-2 .voice-list q{font-size:var(--detail-size);line-height:1.35}
 #deck #E-2 .voice-list li:first-child q{font-size:var(--key-point-size)}
-#deck #F-2 .implementation-columns{font-size:var(--detail-size)}
+#deck #F-2 :is(.implementation-summary,.implementation-changes){font-size:var(--detail-size)}
 #deck #F .design-judgment p+p{margin-top:var(--item-space)}
-#deck #F-2 .implementation-columns .copy-list{gap:var(--item-space)}
+#deck #F-2 .implementation-summary .copy-list{gap:clamp(4px,.6vh,7px)}
 .reflection-decisions{display:grid;gap:var(--item-space)}
 .reflection-decisions .copy-list{display:grid;gap:var(--item-space)}
 

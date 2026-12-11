@@ -7,7 +7,7 @@
 <meta name="description" content="PLAY JAM의 출발점, 사용자 반응과 디자인 결정, V3 결과">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="style.css?v=heading-scale-1">
+<link rel="stylesheet" href="style.css?v=neon-arrow-layout-1">
 </head>
 <body>
 <header class="topbar">
@@ -282,41 +282,40 @@
   <section id="F-2" class="scene" aria-labelledby="comparison-title" hidden>
     <div class="scene-body">
       <header class="scene-heading"><p class="eyebrow">나의 판단과 V3 연주 구조 재설계</p><h2 id="comparison-title">V3에 남긴 연주 경험과 바꾼 조작</h2></header>
-      <div class="methods-grid implementation-columns">
-        <article>
-          <h3>유지</h3>
+      <div class="implementation-summary">
+        <section class="implementation-keep" aria-labelledby="implementation-keep-title">
+          <h3 id="implementation-keep-title">유지</h3>
           <ul class="copy-list">
             <li>악기별 기호와 색, 소리에 반응하는 그래픽</li>
             <li>여러 악기를 겹쳐 듣는 합주</li>
           </ul>
-        </article>
-        <article>
-          <h3>단순화</h3>
-          <p class="control-comparison-key fine" aria-hidden="true"><span>변경 전</span><span>변경 후</span></p>
-          <dl class="control-comparisons">
-            <div>
-              <dt>박 입력</dt>
-              <dd><span>오선지에 기호 배치</span><span class="control-transition" role="img" aria-label="에서 다음 방식으로 변경">→</span><strong>네 박의 칸을 바로 터치</strong></dd>
-            </div>
-            <div>
-              <dt>악기 교체 <span class="fine">(초기 V3)</span></dt>
-              <dd><span>편집 창에서 선택·적용</span><span class="control-transition" role="img" aria-label="에서 다음 방식으로 변경">→</span><strong>악기 옆 화살표로 바로 교체</strong></dd>
-            </div>
-            <div>
-              <dt>박 비우기 <span class="fine">(초기 V3)</span></dt>
-              <dd><span>다섯 번째 입력으로 비우기</span><span class="control-transition" role="img" aria-label="에서 다음 방식으로 변경">→</span><strong>한 번 길게 눌러 비우기</strong></dd>
-            </div>
-          </dl>
-        </article>
-        <article>
-          <h3>강화</h3>
+        </section>
+        <section class="implementation-enhance" aria-labelledby="implementation-enhance-title">
+          <h3 id="implementation-enhance-title">강화</h3>
           <ul class="copy-list">
-            <li>즉시 소리, 다음 루프의 같은 박에 반복</li>
+            <li>터치 즉시 소리, 다음 루프의 같은 박에 반복</li>
             <li>연주를 이어가며 음색 비교</li>
             <li>한 칸에 최대 네 타격, 루프와 멜로디 조합</li>
           </ul>
-        </article>
+        </section>
       </div>
+      <section class="implementation-changes" aria-labelledby="implementation-changes-title">
+        <h3 id="implementation-changes-title">바꾼 조작</h3>
+        <dl class="control-comparisons">
+          <div>
+            <dt>박 입력</dt>
+            <dd><span>오선지에 기호 배치</span><span class="control-transition" role="img" aria-label="에서 다음 방식으로 변경">→</span><strong>네 박의 칸을 바로 터치</strong></dd>
+          </div>
+          <div>
+            <dt>악기 교체 <span class="fine">(초기 V3)</span></dt>
+            <dd><span>편집 창에서 선택·적용</span><span class="control-transition" role="img" aria-label="에서 다음 방식으로 변경">→</span><strong>악기 옆 화살표로 바로 교체</strong></dd>
+          </div>
+          <div>
+            <dt>박 비우기 <span class="fine">(초기 V3)</span></dt>
+            <dd><span>다섯 번째 입력으로 비우기</span><span class="control-transition" role="img" aria-label="에서 다음 방식으로 변경">→</span><strong>한 번 길게 눌러 비우기</strong></dd>
+          </div>
+        </dl>
+      </section>
     </div>
   </section>
 
