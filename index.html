@@ -7,7 +7,7 @@
 <meta name="description" content="PLAY JAM의 출발점, 사용자 반응과 디자인 결정, V3 결과">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="style.css?v=grouped-reading-1">
+<link rel="stylesheet" href="style.css?v=reading-scale-1">
 </head>
 <body>
 <header class="topbar">
@@ -119,28 +119,29 @@
     <div class="scene-body">
       <header class="scene-heading"><p class="eyebrow">공개와 조사</p><h2 id="method-title">실제 사용자의 반응을 확인하다</h2></header>
       <div class="approved-methods">
-        <div class="method-group">
-          <h3>01. 공개 방법</h3>
+        <section class="method-group publication-paths" aria-labelledby="publication-paths-title">
+          <h3 id="publication-paths-title">공개 경로</h3>
           <dl>
             <div><dt>초대 유입</dt><dd>지인 8명에게 직접 체험을 요청하고 주변에 공유하도록 유도</dd></div>
-            <div><dt>자연 유입</dt><dd>인스타그램 릴스 및 웹사이트 링크 공개<br><a class="text-link fine" href="assets/reel.mp4" target="_blank" rel="noopener">공개 릴스 보기 ↗</a></dd></div>
+            <div><dt>자연 유입</dt><dd>인스타그램 릴스 및 웹사이트 링크 공개<br><a class="text-link" href="assets/reel.mp4" target="_blank" rel="noopener">공개 릴스 보기 ↗</a></dd></div>
           </dl>
-        </div>
-        <div class="method-group">
-          <h3>02. 조사 방법</h3>
+        </section>
+        <section class="method-group research-methods" aria-labelledby="research-methods-title">
+          <h3 id="research-methods-title">조사 방법</h3>
           <dl>
-            <div><dt>Google Forms</dt><dd><strong class="editorial-emphasis">13건</strong> / 11.22–11.26<br>사용자의 주관적 평가 및 사용 경험 조사</dd></div>
-            <div><dt>Microsoft Clarity</dt><dd><strong class="editorial-emphasis">185세션</strong> / 11.06–12.03 / 고유 사용자 111명<br>실제 방문 및 조작 행동 관찰</dd></div>
+            <div><dt>Google Forms</dt><dd><strong class="method-metric">13건</strong><span><span class="fine">11.22–11.26</span><br>사용자의 주관적 평가 및 사용 경험 조사</span></dd></div>
+            <div><dt>Microsoft Clarity</dt><dd><strong class="method-metric">185세션</strong><span><span class="fine">11.06–12.03 · 고유 사용자 111명</span><br>실제 방문 및 조작 행동 관찰</span></dd></div>
           </dl>
-        </div>
-        <div class="method-group survey-questions">
-          <h3>03. 핵심 조사 항목</h3>
+        </section>
+        <section class="method-group survey-questions" aria-labelledby="survey-questions-title">
+          <h3 id="survey-questions-title">핵심 조사 항목</h3>
           <ol class="questions">
             <li>자발적인 연주 및 합주 경험</li>
             <li>그래픽의 매력과 연주의 재미</li>
             <li>접근성과 조작 편의성</li>
           </ol>
-        </div>
+          <a class="text-link" href="#E">응답과 행동 보기 →</a>
+        </section>
       </div>
     </div>
   </section>
@@ -215,9 +216,14 @@
             <li><q>오선지가 작음</q><span class="fine">P13 · 설문</span></li>
             <li><q>설명이 부족한 느낌</q><span class="fine">P05 · 설문</span></li>
             <li><q>난잡해요</q><span class="fine">P09 · 설문</span></li>
-            <li><q>전문 음악 프로그램처럼 보여서 쉽게 다가가기 어려웠어요.</q><span class="fine">구두 의견 요약</span></li>
-            <li><q>조작이 좀 복잡하게 느껴졌어요.</q><span class="fine">구두 의견 요약</span></li>
-            <li><q>더 많은 사람이 쉽게 즐기기에는 조금 아쉬웠어요.</q><span class="fine">구두 의견 요약</span></li>
+            <li class="oral-voices">
+              <span class="fine">구두 의견 요약</span>
+              <ul>
+                <li><q>전문 음악 프로그램처럼 보여서 쉽게 다가가기 어려웠어요.</q></li>
+                <li><q>조작이 좀 복잡하게 느껴졌어요.</q></li>
+                <li><q>더 많은 사람이 쉽게 즐기기에는 조금 아쉬웠어요.</q></li>
+              </ul>
+            </li>
           </ul>
         </article>
       </div>
