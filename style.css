@@ -385,6 +385,7 @@ dd .text-link,p .text-link{display:inline-block;margin-left:.9em}
   .scroll-cue span{display:none}
 }
 @media (max-width:520px){
+  :is(#opening-title,#closing-title){font-size:min(17vw,76px)}
   .metric-pair{grid-template-columns:minmax(0,1fr)}
   .metric+.metric{padding-left:0;border-left:0;padding-top:var(--s3);border-top:1px solid var(--line)}
   .judgment-stats{gap:var(--s3)}
