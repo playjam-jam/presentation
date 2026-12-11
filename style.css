@@ -614,8 +614,6 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 .version-gallery figure:last-child img{height:clamp(104px,23vh,210px)}
 #deck #H .reflection-tools .copy-list{font-size:inherit;gap:3px}
 @media(min-width:761px){
-  #deck #F-2 .change-list>li{grid-template-columns:minmax(120px,.62fr) repeat(2,minmax(0,1fr));align-items:baseline}
-  #deck #F-2 .comparison-columns{grid-template-columns:minmax(120px,.62fr) repeat(2,minmax(0,1fr))}
 }
 @media(max-width:620px){
   .version-gallery{gap:9px}
@@ -834,4 +832,15 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
 }
 @media(min-width:900px) and (min-height:900px){
   #deck #G .version-gallery figure:first-of-type img{max-height:clamp(176px,24vh,240px)}
+}
+
+#deck #F-2 .change-list .comparison-arrow{
+  list-style:none;color:var(--accent);text-align:center;font-weight:700;
+}
+#deck #F-2 .comparison-arrow::before{content:"↓"}
+@media(min-width:761px){
+  #deck #F-2 .changes{--comparison-grid:minmax(110px,.62fr) minmax(0,1fr) clamp(26px,2.4vw,32px) minmax(0,1fr)}
+  #deck #F-2 :is(.change-list>li,.comparison-columns){grid-template-columns:var(--comparison-grid);column-gap:clamp(12px,2vw,25px)}
+  #deck #F-2 .comparison-columns span:last-child{grid-column:4}
+  #deck #F-2 .comparison-arrow::before{content:"→"}
 }
