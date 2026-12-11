@@ -904,3 +904,43 @@ h3{font-size:clamp(19px,2.1vw,28px);line-height:1.22;letter-spacing:-.027em;font
   #deck #G .version-gallery img{width:100%;max-height:none}
   #deck #G .version-gallery figure:last-of-type img{width:min(100%,225px);max-height:none}
 }
+
+/* Shared reading roles and spacing for the presentation. */
+#deck{
+  --scene-title-size:clamp(28px,3vw,38px);
+  --subheading-size:clamp(19px,1.7vw,22px);
+  --text-size:clamp(16px,1.46vw,19px);
+  --caption-size:clamp(14px,1.16vw,16px);
+  --item-space:clamp(5px,.8vh,8px);
+  --group-space:clamp(17px,2.7vh,28px);
+}
+#deck .scene:not(.opening,.closing) .scene-body{
+  font-size:var(--text-size);line-height:1.52;gap:var(--group-space);
+}
+#deck .scene-heading h2{font-size:var(--scene-title-size);line-height:1.12}
+#deck .scene-body h3{font-size:var(--subheading-size);line-height:1.25}
+#deck .scene-body :is(.clarity-evidence,.survey-voices,.findings-content,.approved-methods){
+  gap:var(--group-space);
+}
+#deck .scene-body :is(.method-group,.method-group dl,.clarity-evidence>div){
+  gap:var(--item-space);
+}
+#deck #D .method-group,#deck #D .survey-questions li{border:0;padding-top:0}
+#deck #D .method-group dl{row-gap:var(--group-space)}
+#deck #D .survey-questions{row-gap:var(--item-space)}
+#deck #E .finding-comparison{
+  min-width:0;display:grid;gap:var(--item-space);margin-block-start:var(--item-space);
+}
+#deck #E .finding-comparison .cross-label{border:0;padding:0}
+#deck #E .finding-comparison .bar-row b{font-size:var(--subheading-size)}
+#deck #E .mini-results{border:0;padding-top:var(--item-space)}
+#deck #E-2 .survey-voice h3{font-size:var(--subheading-size)}
+#deck #E-2 .oral-feedback{margin-block-start:var(--item-space);border:0;padding-top:0}
+#deck #E-2 .oral-feedback .oral-feedback-label{font-size:var(--caption-size)}
+#deck #F .design-judgment p+p{margin-top:var(--item-space)}
+#deck #F-2 .control-phases{gap:var(--group-space)}
+#deck #F-2 .implementation-columns .copy-list{gap:var(--item-space)}
+#deck #H .reflection-grid article>p{line-height:inherit}
+@media(max-width:620px){
+  #deck{--group-space:22px;--item-space:6px}
+}
